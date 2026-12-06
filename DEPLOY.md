@@ -103,12 +103,53 @@ apache2ctl configtest && systemctl reload apache2
 certbot --apache -d ajhomespa.ae -d www.ajhomespa.ae --redirect
 ```
 
-Certbot generates `ajhomespa.ae-le-ssl.conf` (a `*:443` vhost matching the
-existing convention) from the file above, copies the `ProxyPass`/`Directory`
-directives into it, and reduces the plain `:80` vhost to a redirect — the
-same pattern already used for `assessexpert.com` on this box. No haproxy.cfg
-changes needed; `ajhomespa.ae`'s SNI already falls into the default
-passthrough backend. Visit `https://ajhomespa.ae` to confirm.
+Certbot generates `ajhomespa.ae-le-ssl.conf`, copies the `ProxyPass`/
+`Directory` directives into it, and reduces the plain `:80` vhost to a
+redirect. **Two things to check immediately after, both confirmed to bite on
+this specific box:**
+
+1. **Certbot writes the new vhost as `<VirtualHost *:443>` — this is wrong
+   here and must be changed.** There is no real `Listen 443` on this box;
+   HAProxy forwards everything to Apache's actual listener,
+   `127.0.0.1:8443`. A `*:443`-declared vhost never correctly joins that
+   real group, gets no exact SNI match, and silently falls back to whatever
+   vhost sorts alphabetically first among the correctly-declared ones
+   (confirmed to have happened: ajhomespa.ae initially served
+   `business.visawithease.com`'s page instead of its own). Fix it:
+   ```bash
+   nano /etc/apache2/sites-available/ajhomespa.ae-le-ssl.conf
+   # change: <VirtualHost *:443>
+   # to:     <VirtualHost 127.0.0.1:8443>
+   apache2ctl configtest && systemctl reload apache2
+   ```
+   See `deploy/apache-ajhomespa-le-ssl.conf.reference` in this repo for
+   exactly what the corrected file should look like.
+
+2. **Check `ports.conf` for a stray `Listen 443` Certbot may have added.**
+   Certbot's apache plugin sometimes inserts its own
+   `<IfModule mod_ssl.c>\nListen 443\n</IfModule>` into
+   `/etc/apache2/ports.conf` if it doesn't recognize the existing
+   `<IfModule ssl_module>\nListen 127.0.0.1:8443\n</IfModule>` as
+   sufficient. That directly conflicts with HAProxy already owning port
+   443 and **takes Apache down for the entire box**, not just this site
+   (confirmed to have happened once already). Check and fix:
+   ```bash
+   grep -n "^Listen" /etc/apache2/ports.conf
+   # if you see a bare "Listen 443" block Certbot added, remove just that
+   # block, then:
+   apache2ctl configtest && systemctl restart apache2
+   systemctl status apache2 --no-pager   # confirm "active (running)"
+   ```
+
+Verify end-to-end before considering this done:
+```bash
+echo | openssl s_client -connect 88.222.215.20:443 -servername ajhomespa.ae 2>/dev/null | openssl x509 -noout -subject
+# must print: subject=CN = ajhomespa.ae  (not some other domain)
+curl -sk https://ajhomespa.ae --resolve ajhomespa.ae:443:88.222.215.20 | head -c 200
+```
+
+No haproxy.cfg changes are needed; `ajhomespa.ae`'s SNI already falls into
+the default passthrough backend.
 
 ## Redeploying after a code change
 
