@@ -1,48 +1,48 @@
 # Deploying to the VPS (ajhomespa.ae)
 
-This VPS already runs Apache and serves another site/app out of `/var/www/html`,
-so this project deploys into its own subfolder (`/var/www/html/ajhomespa`) and
-its own Apache vhost, rather than touching anything already there.
+This is a shared, already-busy VPS (mail server, several other sites, a TURN
+server, Minio, various Node/Python apps). Confirmed architecture, so the
+notes below aren't guesses:
 
-Architecture: PostgreSQL + the Node API run in Docker Compose (internal network
-only, API published to `127.0.0.1` on a port you confirm is free below). The
-React client is built to static files and served directly by the host's
-Apache, which also reverse-proxies `/api` and `/uploads` to the API container
-for the `ajhomespa.ae` vhost specifically — the existing site/vhost is
-untouched.
+- Public HTTPS (`88.222.215.20:443`) is owned by **HAProxy**, which does raw
+  TCP passthrough by SNI (`/etc/haproxy/haproxy.cfg`, `mode tcp`) — it does
+  **not** terminate TLS for regular sites. Everything except
+  `turn.assessexpert.com`'s SNI falls through to `websites_backend`, which
+  forwards the still-encrypted connection to **Apache on `127.0.0.1:8443`**
+  with the PROXY protocol, so Apache itself terminates TLS. This means
+  `ajhomespa.ae` needs **no changes to haproxy.cfg at all** — it already
+  falls into the default backend.
+- The host web server is **Apache**, not Nginx, and already serves several
+  other sites out of `/etc/apache2/sites-enabled/`. This project deploys into
+  its own subfolder, `/var/www/html/ajhomespa`, and its own vhost, rather than
+  touching anything already there.
+- Every existing SSL vhost on this box is declared `<VirtualHost *:443>`
+  (see `assessexpert-le-ssl.conf`) even though Apache only listens on
+  `127.0.0.1:8443` — that's the working convention here, so
+  `deploy/apache-ajhomespa.conf` (and what Certbot generates from it) follows
+  it too.
+- PostgreSQL + the Node API run in Docker Compose, API published to
+  `127.0.0.1:4040` only. **4040, not 4000** — `assessexpert.conf` already
+  reserves port 4000 by name for its own backend (confirmed via
+  `grep -rhoE "(localhost|127\.0\.0\.1):[0-9]+" /etc/apache2/sites-enabled/*.conf`),
+  even though nothing is listening on it right now. 4040 doesn't appear
+  anywhere in that list or in `ss -tulpn`.
 
-## 0. Check which ports are actually free
+## 0. Re-check free ports if anything about the box has changed
 
 ```bash
 sudo ss -tulpn | grep LISTEN
+grep -rhoE "(localhost|127\.0\.0\.1):[0-9]+" /etc/apache2/sites-enabled/*.conf | sort -u
 ```
 
-- Port 80/443 being used by Apache already is expected and fine — Apache will
-  serve the new `ajhomespa.ae` vhost on the same ports via name-based virtual
-  hosting, alongside whatever else it already serves.
-- What matters is **port 4000** (or whichever port you pick for the API
-  container, bound to `127.0.0.1` only). If something else on the box is
-  already listening on 4000, pick a free port instead (e.g. `4001`) and use
-  that for `APP_PORT` in step 2 and in the Apache vhost's `ProxyPass` lines
-  in step 6.
-
-## One-time VPS setup
-
-```bash
-# Docker + Compose (skip if already installed)
-curl -fsSL https://get.docker.com | sh
-sudo usermod -aG docker $USER && newgrp docker
-
-# Apache proxy module + Certbot (skip whatever's already installed)
-sudo a2enmod proxy proxy_http
-sudo apt install -y certbot python3-certbot-apache
-```
+If port 4040 has since been taken by something else, pick a different one,
+then change it in **both** places: `APP_PORT` in `.env` (step 2) and the two
+`ProxyPass` lines in `deploy/apache-ajhomespa.conf` (step 5).
 
 ## 1. Clone the repo into its own subfolder
 
 ```bash
-sudo mkdir -p /var/www/html/ajhomespa
-sudo chown $USER:$USER /var/www/html/ajhomespa
+mkdir -p /var/www/html/ajhomespa
 git clone https://github.com/orbittrainingpoint-a11y/ajhomespa.git /var/www/html/ajhomespa
 cd /var/www/html/ajhomespa
 ```
@@ -51,8 +51,7 @@ cd /var/www/html/ajhomespa
 
 ```bash
 cp deploy/env.prod.example .env
-nano .env   # set POSTGRES_PASSWORD and JWT_SECRET to real random values;
-            # set APP_PORT if 4000 was already taken in step 0
+nano .env   # set POSTGRES_PASSWORD and JWT_SECRET to real random values
 ```
 
 Generate strong random values if you want:
@@ -72,12 +71,12 @@ docker compose -f docker-compose.prod.yml ps   # both "db" and "api" should be r
 ```bash
 docker compose -f docker-compose.prod.yml exec api npm run db:migrate
 docker compose -f docker-compose.prod.yml exec api npm run db:seed
-curl http://127.0.0.1:${APP_PORT:-4000}/api/health   # -> {"status":"ok"}
+curl http://127.0.0.1:4040/api/health   # -> {"status":"ok"}
 ```
 
-`db:migrate` drops and recreates every table — only run it again if you intend to
-reset the database. `db:seed` only inserts into empty tables, so it is safe to
-re-run.
+`db:migrate` drops and recreates every table — only run it again if you intend
+to reset the database. `db:seed` only inserts into empty tables, so it is
+safe to re-run.
 
 ## 5. Build the client
 
@@ -96,20 +95,20 @@ serves.
 ## 6. Configure the Apache vhost + HTTPS
 
 ```bash
-sudo cp deploy/apache-ajhomespa.conf /etc/apache2/sites-available/ajhomespa.ae.conf
-# If you used a non-default APP_PORT in step 2, edit the two ProxyPass lines
-# in that file to match before enabling the site:
-sudo nano /etc/apache2/sites-available/ajhomespa.ae.conf
+cp deploy/apache-ajhomespa.conf /etc/apache2/sites-available/ajhomespa.ae.conf
+a2enmod proxy proxy_http   # harmless if already enabled
+a2ensite ajhomespa.ae.conf
+apache2ctl configtest && systemctl reload apache2
 
-sudo a2ensite ajhomespa.ae.conf
-sudo apache2ctl configtest && sudo systemctl reload apache2
-
-sudo certbot --apache -d ajhomespa.ae -d www.ajhomespa.ae
+certbot --apache -d ajhomespa.ae -d www.ajhomespa.ae --redirect
 ```
 
-Certbot edits the vhost in place to add the SSL block and sets up
-auto-renewal. Visit `https://ajhomespa.ae` to confirm the site loads over
-HTTPS, independently of whatever else this VPS already serves.
+Certbot generates `ajhomespa.ae-le-ssl.conf` (a `*:443` vhost matching the
+existing convention) from the file above, copies the `ProxyPass`/`Directory`
+directives into it, and reduces the plain `:80` vhost to a redirect — the
+same pattern already used for `assessexpert.com` on this box. No haproxy.cfg
+changes needed; `ajhomespa.ae`'s SNI already falls into the default
+passthrough backend. Visit `https://ajhomespa.ae` to confirm.
 
 ## Redeploying after a code change
 
