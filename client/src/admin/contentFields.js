@@ -1,0 +1,51 @@
+export const CONTENT_FIELDS = {
+  home: [
+    { key: 'heroEyebrow', label: 'Hero Eyebrow Label', type: 'input' },
+    { key: 'heroHeadline', label: 'Hero Headline', type: 'textarea' },
+    { key: 'heroSubtext', label: 'Hero Subtext', type: 'textarea' },
+    { key: 'heroPrimaryCtaLabel', label: 'Hero Primary Button Label', type: 'input' },
+    { key: 'heroSecondaryCtaLabel', label: 'Hero Secondary Button Label', type: 'input' },
+    { key: 'sanctuaryEyebrow', label: '"Private Sanctuary" Section Eyebrow', type: 'input' },
+    { key: 'sanctuaryHeadline', label: '"Private Sanctuary" Section Headline', type: 'textarea' },
+    { key: 'sanctuaryQuote', label: '"Private Sanctuary" Pull-Quote', type: 'textarea' },
+    { key: 'heritageEyebrow', label: 'Heritage Band Eyebrow', type: 'input' },
+    { key: 'heritageQuote', label: 'Heritage Band Pull-Quote', type: 'textarea' },
+    { key: 'finalCtaQuote', label: 'Final CTA Quote', type: 'textarea' },
+    { key: 'finalCtaButtonLabel', label: 'Final CTA Button Label', type: 'input' },
+    { key: 'seoEyebrow', label: 'SEO Section Eyebrow (Google Ads keyword block)', type: 'input' },
+    { key: 'seoHeadline', label: 'SEO Section Headline', type: 'input' },
+    { key: 'seoParagraph1', label: 'SEO Paragraph 1 — services overview + keywords', type: 'textarea' },
+    { key: 'seoParagraph2', label: 'SEO Paragraph 2 — treatment types + Dubai areas', type: 'textarea' },
+    { key: 'seoParagraph3', label: 'SEO Paragraph 3 — trust + call to action', type: 'textarea' },
+    { key: 'seoParagraph4', label: 'SEO Paragraph 4 — compliance, insurance, more areas', type: 'textarea' },
+  ],
+  about: [
+    { key: 'heroEyebrow', label: 'Hero Eyebrow Label', type: 'input' },
+    { key: 'heroHeadline', label: 'Hero Headline', type: 'textarea' },
+    { key: 'heroSubtext', label: 'Hero Subtext', type: 'textarea' },
+    { key: 'missionHeading', label: 'Mission Heading', type: 'input' },
+    { key: 'missionParagraph1', label: 'Mission Paragraph 1', type: 'textarea' },
+    { key: 'missionParagraph2', label: 'Mission Paragraph 2', type: 'textarea' },
+    { key: 'storyQuote', label: 'Story Pull-Quote', type: 'textarea' },
+    { key: 'storyQuoteAuthor', label: 'Story Quote Author', type: 'input' },
+  ],
+  contact: [
+    { key: 'heroEyebrow', label: 'Hero Eyebrow Label', type: 'input' },
+    { key: 'heroHeadline', label: 'Hero Headline', type: 'textarea' },
+    { key: 'heroSubtext', label: 'Hero Subtext', type: 'textarea' },
+  ],
+  services: [
+    { key: 'seoEyebrow', label: 'SEO Section Eyebrow (Google Ads keyword block)', type: 'input' },
+    { key: 'seoHeadline', label: 'SEO Section Headline', type: 'input' },
+    { key: 'seoParagraph1', label: 'SEO Paragraph 1 — services overview + keywords', type: 'textarea' },
+    { key: 'seoParagraph2', label: 'SEO Paragraph 2 — treatment list + Dubai areas', type: 'textarea' },
+    { key: 'seoParagraph3', label: 'SEO Paragraph 3 — trust + call to action', type: 'textarea' },
+  ],
+};
+
+export const PAGE_TITLES = {
+  home: 'Home Page Copy',
+  about: 'About Page Copy',
+  contact: 'Contact Page Copy',
+  services: 'Services Page Copy',
+};

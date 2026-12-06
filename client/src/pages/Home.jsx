@@ -1,0 +1,454 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { api } from '../lib/api.js';
+import { Icon, GoogleGMark } from '../components/Icon.jsx';
+import { ServiceCard } from '../components/ServiceCard.jsx';
+import { ReviewCard } from '../components/ReviewCard.jsx';
+import { useBooking } from '../components/BookingContext.jsx';
+import { useLinks } from '../components/LinksContext.jsx';
+import { Seo } from '../components/Seo.jsx';
+import { businessSchema, serviceListSchema } from '../lib/schema.js';
+
+const TRUST = [
+  { icon: 'clock', title: '20–35 Min Arrival', text: 'Dispatched from hubs across Dubai' },
+  { icon: 'shield', title: 'DHA Compliant', text: 'Fully licensed & background-checked' },
+  { icon: 'star', title: '4.9 Google Rating', text: 'From 300+ verified reviews' },
+  { icon: 'check', title: '24/7 Availability', text: 'Every day, every hour, no exceptions' },
+];
+
+const PILLARS = [
+  { icon: 'bed', title: 'Hotel-Grade Setup', text: 'Cushioned portable bed, hospital-grade linens, and warm botanical oils, arranged in minutes.' },
+  { icon: 'shield', title: 'Verified Therapists', text: 'Every practitioner is identity-checked, DHA-compliant, and handpicked for technical mastery.' },
+  { icon: 'clock', title: 'True 24/7 Dispatch', text: 'Midnight after a flight or a Sunday morning — our concierge team never sleeps.' },
+  { icon: 'heart', title: 'Total Discretion', text: 'Quiet arrivals, modest presentation, and complete privacy in your own space.' },
+];
+
+const PROCESS = [
+  { step: '01', title: 'Choose Your Ritual', text: 'Browse 12 signature treatments and select duration, therapist preference, and timing.' },
+  { step: '02', title: 'Confirm on WhatsApp', text: 'Our concierge confirms price and arrival window within minutes, any hour of the day.' },
+  { step: '03', title: 'Therapist Arrives', text: 'A fully equipped specialist reaches your door in 20–35 minutes, discreetly and on time.' },
+  { step: '04', title: 'Relax & Restore', text: 'Settle into your private sanctuary while we handle every detail of the setup and departure.' },
+];
+
+const MARQUEE_ITEMS = ['24/7 Availability', 'Certified Therapists', 'Dubai-Wide Coverage', '20% Off Your First Booking', 'Hotel-Grade Equipment', 'Female & Male Therapists'];
+
+const AUDIENCES = [
+  { icon: 'clock', title: 'Busy Professionals', text: 'Switch off after a long day with a massage at home — no commute, no waiting room.' },
+  { icon: 'bed', title: 'Hotel Guests & Tourists', text: 'In-room hotel massage anywhere in Dubai — we visit guests at every major hotel.' },
+  { icon: 'heart', title: 'Couples', text: 'Share a synchronized couple or four hands massage for a date night or anniversary.' },
+  { icon: 'shield', title: 'Offices & Teams', text: 'Corporate wellness and office massage days to help your team recharge together.' },
+];
+
+const FEATURED_TILE_TITLES = ['Swedish Massage', 'Deep Tissue Massage', 'Four Hands Massage', 'Couple Massage', 'Thai Massage'];
+
+const DEFAULT_CONTENT = {
+  heroEyebrow: 'The Sanctuary Edit',
+  heroHeadline: 'Massage at Your Home, Spa at Your Doorstep — 24/7, Anywhere in Dubai',
+  heroSubtext: 'AJ Home Spa Services brings five-star therapeutic and relaxation rituals — spa at your home — by certified therapists, to your home, villa, or hotel suite, day or night, in 20 to 35 minutes.',
+  heroPrimaryCtaLabel: 'Book Your Ritual',
+  heroSecondaryCtaLabel: 'Explore Treatments',
+  sanctuaryEyebrow: 'The Private Sanctuary',
+  sanctuaryHeadline: 'A Five-Star Spa, Rebuilt Entirely Around Your Own Four Walls',
+  sanctuaryQuote: "We don't bring a massage to your home — we bring the entire sanctuary: the bed, the linens, the scent, the silence, and a specialist trained to read exactly what your body needs.",
+  heritageEyebrow: 'A Decade of Trust',
+  heritageQuote: "What began as a two-therapist outcall service has grown into Dubai's most trusted name in home spa luxury wellness — without losing the personal touch that started it all.",
+  finalCtaQuote: 'Your sanctuary is only a WhatsApp message away — any hour, any day.',
+  finalCtaButtonLabel: 'Book Your Ritual Now',
+  seoEyebrow: 'Massage At Your Home, Dubai',
+  seoHeadline: 'Massage at Your Home & Spa at Your Doorstep, Anywhere in Dubai',
+  seoParagraph1:
+    "AJ Home Spa Services is Dubai's premier home spa — the trusted name for massage at your home and spa at your doorstep. Whether you need a relaxing Swedish massage at home, a deep tissue massage at home for muscle recovery, or a romantic couples massage at home, our certified therapists bring a full five-star spa setup directly to your home, villa, hotel room, or office — a true outcall and in-home massage service, anywhere in Dubai, 24 hours a day.",
+  seoParagraph2:
+    'Our most requested home massage services in Dubai include Thai massage, deep tissue massage, relaxation massage, full body massage, couple massage, four hands massage, Swedish massage, aromatherapy massage, sports massage, foot massage, and hot oil massage — with male or female massage therapists available and your gender preference always respected. Every session is delivered as a true in-home massage service with hotel-grade equipment, warm oils, and hospital-grade linens.',
+  seoParagraph3:
+    'Searching for home massage near me, an outcall therapist near me, in-room hotel massage, or same-day spa at home in Dubai? Book online or message us on WhatsApp — our 24/7 concierge confirms every appointment within minutes, with 20% off your first booking. We also welcome corporate wellness and office massage bookings for teams.',
+  seoParagraph4:
+    'We proudly serve Dubai Marina, Downtown Dubai, JBR, Business Bay, Palm Jumeirah, Jumeirah, JLT, Al Barsha, JVC, Silicon Oasis, Karama, Deira, Satwa, and Damac Hills 2 with a 20–35 minute arrival window. Every therapist is background-verified, fully insured, and trained to DHA and MOHAP wellness standards, so your home massage or outcall massage in Dubai is always safe, hygienic, and professional.',
+};
+
+export default function Home() {
+  const [content, setContent] = useState(DEFAULT_CONTENT);
+  const [services, setServices] = useState([]);
+  const [reviews, setReviews] = useState([]);
+  const [areas, setAreas] = useState([]);
+  const [therapists, setTherapists] = useState([]);
+  const { openBooking } = useBooking();
+  const links = useLinks();
+
+  useEffect(() => {
+    api.getServices().then(setServices).catch(() => {});
+    api.getReviews().then((r) => setReviews(r.slice(0, 3))).catch(() => {});
+    api.getAreas().then(setAreas).catch(() => {});
+    api.getTherapists().then(setTherapists).catch(() => {});
+    api.getContent('home').then((c) => setContent((d) => ({ ...d, ...c }))).catch(() => {});
+  }, []);
+
+  const bannerService = services.find((s) => s.title === 'Full Body Massage');
+  const tileServices = services.filter((s) => FEATURED_TILE_TITLES.includes(s.title));
+
+  const schema = services.length
+    ? [businessSchema(links), serviceListSchema(services)]
+    : businessSchema(links);
+
+  return (
+    <div>
+      <Seo
+        title="AJ Home Spa Services — Massage at Your Home, Spa at Your Doorstep, Dubai"
+        description="AJ Home Spa Services brings five-star massage at your home and spa at your doorstep, anywhere in Dubai — 24/7, DHA-trained, fully insured therapists, male or female on request, 20–35 minute arrival."
+        path="/"
+        schema={schema}
+      />
+      {/* ================= HERO ================= */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-sand/60 to-linen">
+        <div className="motif-bloom top-0 right-0 w-[460px] h-[460px] opacity-60" />
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-16 sm:pt-20 pb-28 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7">
+              <div className="ornament justify-start mb-6">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brassDark">{content.heroEyebrow}</span>
+              </div>
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[60px] leading-[1.08] text-abyss mb-6">
+                {content.heroHeadline}
+              </h1>
+              <p className="text-stone text-lg leading-relaxed max-w-xl mb-8">
+                {content.heroSubtext}
+              </p>
+              <div className="flex flex-wrap gap-4 mb-10">
+                <button onClick={() => openBooking({})} className="brass-btn px-7 py-4 rounded-full font-semibold text-sm">
+                  {content.heroPrimaryCtaLabel}
+                </button>
+                <Link to="/services" className="px-7 py-4 rounded-full font-semibold text-sm hairline-strong text-ink hover:bg-sand/60">
+                  {content.heroSecondaryCtaLabel}
+                </Link>
+              </div>
+              <div className="flex items-center gap-5 text-sm text-stone">
+                <span className="flex items-center gap-2"><Icon name="star" className="w-4 h-4 text-brass" /> 4.9 rated</span>
+                <span className="w-1 h-1 rounded-full bg-stone/40" />
+                <span>{services.length || 12} signature treatments</span>
+                <span className="w-1 h-1 rounded-full bg-stone/40" />
+                <span>{areas.length || 12}+ Dubai areas</span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 flex justify-center relative w-full h-80 sm:h-[420px] lg:h-[480px] mt-4 lg:mt-0">
+              {bannerService && (
+                <div className="absolute inset-0 sm:inset-x-6 rounded-3xl overflow-hidden hairline-strong shadow-2xl z-10">
+                  <img src={bannerService.imageUrl} alt="Full body massage at home in Dubai" className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-abyss/50 to-transparent" />
+                </div>
+              )}
+              <div className="absolute top-2 right-2 sm:top-0 sm:right-0 w-32 sm:w-52 lg:w-60 bg-white rounded-xl sm:rounded-2xl p-2.5 sm:p-5 hairline-strong shadow-xl -rotate-2 z-20">
+                <div className="flex items-center gap-1.5 sm:gap-2 mb-1 sm:mb-2">
+                  <GoogleGMark className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <span className="text-[10px] sm:text-xs font-semibold text-stone">Google Rating</span>
+                </div>
+                <p className="font-serif text-lg sm:text-3xl text-abyss mb-0.5 sm:mb-1">4.9 / 5</p>
+                <div className="hidden sm:flex gap-0.5 text-brass">
+                  {Array.from({ length: 5 }).map((_, i) => <Icon key={i} name="star" className="w-3.5 h-3.5" />)}
+                </div>
+              </div>
+
+              <div className="absolute bottom-14 left-2 sm:bottom-6 sm:left-0 w-40 sm:w-64 bg-abyss text-ivory rounded-xl sm:rounded-2xl p-3 sm:p-6 hairline-strong shadow-2xl rotate-1 grain overflow-hidden z-20">
+                <div className="relative z-10">
+                  <span className="wa-ring relative inline-block w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-whatsapp mb-1.5 sm:mb-3" />
+                  <p className="text-[9px] sm:text-xs uppercase tracking-wide text-brassLight/80 mb-0.5 sm:mb-1">Live Dispatch</p>
+                  <p className="font-serif text-base sm:text-2xl mb-0.5 sm:mb-1">~22 Minutes</p>
+                  <p className="hidden sm:block text-ivory/60 text-xs leading-relaxed">Average therapist arrival across Dubai Marina & Downtown</p>
+                </div>
+              </div>
+
+              <div className="absolute bottom-2 right-2 sm:bottom-0 sm:right-6 brass-btn rounded-xl sm:rounded-2xl px-3 py-2 sm:px-6 sm:py-4 shadow-xl rotate-2 text-[10px] sm:text-sm font-semibold z-20">
+                {services.length || 12} Treatments · {areas.length || 12}+ Dubai Areas
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= MARQUEE ================= */}
+      <div className="hairline border-x-0 bg-sand/40 py-4 overflow-hidden relative">
+        <div className="marquee-track">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
+            <span key={i} className="flex items-center gap-10 px-5 text-sm font-medium text-stone uppercase tracking-wide whitespace-nowrap">
+              {item} <Icon name="sparkle" className="w-3.5 h-3.5 text-brass" />
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* ================= TRUST STRIP ================= */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-10 relative z-10">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 bg-white rounded-3xl shadow-xl hairline p-6">
+          {TRUST.map((t) => (
+            <div key={t.title} className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-sand flex items-center justify-center text-brassDark shrink-0">
+                <Icon name={t.icon} className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-ink leading-tight">{t.title}</p>
+                <p className="text-xs text-stone">{t.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ================= SEO / KEYWORD-RICH SERVICES OVERVIEW ================= */}
+      <section className="max-w-5xl mx-auto px-5 sm:px-8 py-20">
+        <div className="text-center mb-8">
+          <div className="ornament mb-4">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brassDark">{content.seoEyebrow}</span>
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl text-abyss">{content.seoHeadline}</h2>
+        </div>
+        <div className="space-y-5 text-stone leading-relaxed text-[15px] sm:text-base">
+          <p>{content.seoParagraph1}</p>
+          <p>{content.seoParagraph2}</p>
+          <p>{content.seoParagraph3}</p>
+          <p>{content.seoParagraph4}</p>
+        </div>
+
+        <div className="mt-14">
+          <h3 className="text-center font-serif text-xl text-abyss mb-6">Who Books With Us</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {AUDIENCES.map((a) => (
+              <div key={a.title} className="hairline rounded-2xl p-5 bg-white shadow-sm text-center">
+                <div className="w-11 h-11 rounded-full bg-sand flex items-center justify-center text-brassDark mx-auto mb-3">
+                  <Icon name={a.icon} className="w-5 h-5" />
+                </div>
+                <p className="text-sm font-semibold text-ink mb-1">{a.title}</p>
+                <p className="text-xs text-stone leading-relaxed">{a.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= PRIVATE SANCTUARY INTRO ================= */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-24 relative overflow-hidden">
+        <span className="ghost-numeral text-[220px] sm:text-[280px] -top-10 -left-6 select-none">01</span>
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 mb-14">
+          <div className="lg:col-span-5">
+            <div className="ornament justify-start mb-4">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brassDark">{content.sanctuaryEyebrow}</span>
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl text-abyss leading-tight">
+              {content.sanctuaryHeadline}
+            </h2>
+          </div>
+          <div className="lg:col-span-7 corner-frame bg-white rounded-3xl p-8 hairline-strong shadow-sm flex items-center">
+            <p className="pull-quote font-serif text-xl italic text-ink leading-relaxed">
+              {content.sanctuaryQuote}
+            </p>
+          </div>
+        </div>
+        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {PILLARS.map((p) => (
+            <div key={p.title} className="hairline rounded-2xl p-6 bg-white shadow-sm">
+              <div className="w-11 h-11 rounded-full bg-sand flex items-center justify-center text-brassDark mb-4">
+                <Icon name={p.icon} className="w-5 h-5" />
+              </div>
+              <h3 className="font-serif text-lg text-ink mb-2">{p.title}</h3>
+              <p className="text-sm text-stone leading-relaxed">{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ================= SIGNATURE RITUALS ================= */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-20">
+        <div className="text-center mb-12">
+          <div className="ornament mb-4">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brassDark">Signature Rituals</span>
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl text-abyss">Treatments Crafted for Deep Restoration</h2>
+        </div>
+
+        {bannerService && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 overflow-hidden rounded-3xl hairline shadow-[0_24px_60px_-15px_rgba(10,22,19,0.1)] mb-6">
+            <div className="lg:col-span-5 relative h-56 lg:h-auto overflow-hidden">
+              <img src={bannerService.imageUrl} alt={bannerService.title} className="absolute inset-0 w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-abyss/85 via-abyss/20 to-transparent" />
+              <span className="absolute top-4 left-4 z-10 text-[11px] uppercase tracking-wide font-semibold text-brassLight bg-black/30 backdrop-blur-sm px-3 py-1 rounded-full hairline">
+                Most Requested Ritual
+              </span>
+              <div className="absolute bottom-4 right-4 z-10 w-14 h-14 rounded-full bg-white/15 border border-brass/40 backdrop-blur-sm flex items-center justify-center text-brassLight">
+                <Icon name={bannerService.icon} className="w-6 h-6" />
+              </div>
+            </div>
+            <div className="lg:col-span-7 bg-white p-8 sm:p-10 flex flex-col justify-center">
+              <span className="text-xs font-semibold uppercase tracking-wide text-brassDark mb-2">{bannerService.categoryLabel}</span>
+              <h3 className="font-serif text-2xl sm:text-3xl text-ink mb-3">{bannerService.title}</h3>
+              <p className="text-stone leading-relaxed mb-5">{bannerService.fullDesc}</p>
+              <div className="flex items-center justify-between flex-wrap gap-4">
+                <span className="font-serif text-2xl text-abyss flex items-center gap-2">
+                  <Icon name="sparkle" className="w-5 h-5 text-brassDark" /> 20% Off
+                </span>
+                <button onClick={() => openBooking({ service: bannerService.title })} className="brass-btn px-6 py-3 rounded-full font-semibold text-sm">
+                  Reserve This Ritual
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {tileServices.map((s) => (
+            <Link
+              key={s.id}
+              to={`/services/${s.slug}`}
+              className="group text-left bg-white rounded-2xl p-5 hairline hover:border-brass shadow-sm transition flex items-center gap-4"
+            >
+              <div className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0">
+                <img src={s.imageUrl} alt={s.title} className="absolute inset-0 w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-abyss/30 flex items-center justify-center text-brassLight">
+                  <Icon name={s.icon} className="w-5 h-5" />
+                </div>
+              </div>
+              <div className="flex-1">
+                <p className="text-sm font-semibold text-ink leading-tight">{s.title}</p>
+                <p className="text-xs text-brassDark">20% Off</p>
+              </div>
+              <Icon name="arrowRight" className="w-4 h-4 text-stone group-hover:text-brassDark transition-colors" />
+            </Link>
+          ))}
+        </div>
+
+        <div className="text-center mt-10">
+          <Link to="/services" className="text-sm font-semibold text-abyss hairline-strong px-6 py-3 rounded-full inline-flex items-center gap-2 hover:bg-sand/60">
+            View All 12 Treatments <Icon name="arrowRight" className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
+
+      {/* ================= THERAPISTS ================= */}
+      {therapists.length > 0 && (
+        <section className="max-w-7xl mx-auto px-5 sm:px-8 py-20">
+          <div className="text-center mb-12">
+            <div className="ornament mb-4">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brassDark">Our Specialists</span>
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl text-abyss">Meet the Therapists Behind Your Ritual</h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+            {therapists.map((t) => (
+              <div key={t.id} className="bg-white rounded-2xl hairline overflow-hidden shadow-sm flex flex-col">
+                <div className="relative h-56 overflow-hidden">
+                  <img src={t.imageUrl} alt={`${t.name || t.role} — ${t.role} at AJ Home Spa Services`} className="absolute inset-0 w-full h-full object-cover object-top" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-abyss/70 via-transparent to-transparent" />
+                  <span className="absolute bottom-3 left-3 text-[11px] uppercase tracking-wide text-brassLight font-semibold z-10 bg-black/30 px-2.5 py-1 rounded-full backdrop-blur-sm">
+                    {t.years} yrs experience
+                  </span>
+                </div>
+                <div className="p-5 flex flex-col flex-1">
+                  {t.name && <h3 className="font-serif text-lg text-ink">{t.name}</h3>}
+                  <p className={t.name ? 'text-xs uppercase tracking-wide text-brassDark font-semibold' : 'font-serif text-lg text-ink'}>{t.role}</p>
+                  <p className="text-sm text-brassDark font-medium mb-2">{t.title}</p>
+                  <p className="text-sm text-stone leading-relaxed mb-4 flex-1">{t.bio}</p>
+                  <button
+                    onClick={() => openBooking({ therapist: `${t.name || t.role} (${t.years} yrs · ${t.title})` })}
+                    className="brass-btn w-full py-2.5 rounded-full font-semibold text-sm"
+                  >
+                    Book Now
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* ================= HERITAGE / STATS BAND ================= */}
+      <section className="relative overflow-hidden bg-abyss text-ivory py-24">
+        <div className="motif-bloom bottom-0 left-0 w-[420px] h-[420px] opacity-30 -rotate-90" />
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-6">
+              <div className="ornament justify-start mb-4">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brassLight">{content.heritageEyebrow}</span>
+              </div>
+              <p className="pull-quote font-serif text-2xl sm:text-3xl italic leading-relaxed mb-6">
+                {content.heritageQuote}
+              </p>
+              <Link to="/about" className="text-sm font-semibold text-brassLight hairline-strong px-6 py-3 rounded-full inline-flex items-center gap-2 hover:bg-white/5">
+                Read Our Full Story <Icon name="arrowRight" className="w-4 h-4" />
+              </Link>
+            </div>
+            <div className="lg:col-span-6 grid grid-cols-2 gap-5">
+              {[
+                { value: '10+', label: 'Years of Experience' },
+                { value: `${services.length || 12}`, label: 'Signature Treatments' },
+                { value: `${areas.length || 12}+`, label: 'Dubai Districts Covered' },
+                { value: '4.9', label: 'Average Google Rating' },
+              ].map((s) => (
+                <div key={s.label} className="hairline rounded-2xl p-6 bg-white/5 text-center">
+                  <p className="font-serif text-3xl sm:text-4xl text-brassLight mb-1">{s.value}</p>
+                  <p className="text-xs text-ivory/60 uppercase tracking-wide">{s.label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= REVIEWS SHOWCASE ================= */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-20">
+        <div className="text-center mb-10">
+          <div className="ornament mb-4">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brassDark">Verified Reviews</span>
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl text-abyss">Loved Across Dubai</h2>
+        </div>
+        <div className="flex items-center justify-center gap-3 mb-10">
+          <GoogleGMark className="w-6 h-6" />
+          <span className="font-serif text-2xl text-abyss">4.9</span>
+          <div className="flex gap-0.5 text-brass">
+            {Array.from({ length: 5 }).map((_, i) => <Icon key={i} name="star" className="w-4 h-4" />)}
+          </div>
+          <span className="text-sm text-stone">from 300+ verified reviews</span>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          {reviews.map((r) => (
+            <ReviewCard key={r.id} review={r} />
+          ))}
+        </div>
+      </section>
+
+      {/* ================= BOOKING PROCESS ================= */}
+      <section className="bg-sand/50 py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="text-center mb-14">
+            <div className="ornament mb-4">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brassDark">How It Works</span>
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl text-abyss">Four Steps to Total Relaxation</h2>
+          </div>
+          <div className="timeline-rail timeline-rail-h grid grid-cols-1 lg:grid-cols-4 gap-10 pl-10 lg:pl-0">
+            {PROCESS.map((p) => (
+              <div key={p.step} className="relative">
+                <div className="w-10 h-10 rounded-full bg-abyss text-brassLight font-serif flex items-center justify-center mb-4 relative z-10 lg:mx-auto">
+                  {p.step}
+                </div>
+                <h3 className="font-serif text-lg text-ink mb-2 lg:text-center">{p.title}</h3>
+                <p className="text-sm text-stone leading-relaxed lg:text-center">{p.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= FINAL CTA ================= */}
+      <section className="max-w-5xl mx-auto px-5 sm:px-8 py-24">
+        <div className="pull-quote bg-sand/60 rounded-3xl p-10 sm:p-14 text-center hairline-strong relative overflow-hidden">
+          <div className="motif-bloom top-0 right-0 w-56 h-56 opacity-20" />
+          <p className="relative z-10 font-serif text-2xl sm:text-3xl text-abyss italic mb-6">
+            {content.finalCtaQuote}
+          </p>
+          <button onClick={() => openBooking({})} className="relative z-10 brass-btn px-8 py-4 rounded-full font-semibold text-sm">
+            {content.finalCtaButtonLabel}
+          </button>
+        </div>
+      </section>
+    </div>
+  );
+}

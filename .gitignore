@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+database/pglite-server/data/
+server/uploads/*
+!server/uploads/.gitkeep
