@@ -6,7 +6,7 @@ import { useLinks } from '../components/LinksContext.jsx';
 import { breadcrumbSchema, businessSchema } from '../lib/schema.js';
 
 const HERO_IMG = 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1600&q=80';
-const STORY_IMG = 'https://images.unsplash.com/photo-1591343395082-e120087004b4?auto=format&fit=crop&w=1000&q=80';
+const STORY_IMG = '/images/about/team.jpg';
 
 const VALUES = [
   { icon: 'heart', title: 'Compassionate Care', text: 'Every session begins with a consultation tailored to your body and mood.' },
