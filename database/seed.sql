@@ -31,7 +31,7 @@ INSERT INTO services (slug, title, category, category_label, price_from_aed, ico
  'Soothing head-to-toe aromatic ritual engineered to lower cortisol and prepare your body for restorative sleep.',
  'A gentle, full-body relaxation massage at home with long flowing strokes designed to calm the nervous system, ease everyday stress, and leave you ready for deep, restorative sleep.', 4),
 ('full-body-massage', 'Full Body Massage', 'relaxation', 'Complete Body Ritual', 350, 'bed',
- 'https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=900&q=80',
+ '/images/services/full-body-massage.jpg',
  'A complete head-to-toe massage covering every muscle group, tailored to release tension and restore full-body balance.',
  'Our signature full body massage combines flowing strokes, targeted pressure, and gentle stretching across your back, legs, arms, neck, and scalp — a complete reset delivered to your home, villa, or hotel.', 5),
 ('couple-massage', 'Couple Massage', 'specialty', 'Synchronized Duo Sanctuary', 620, 'heart',
@@ -47,7 +47,7 @@ INSERT INTO services (slug, title, category, category_label, price_from_aed, ico
  'Long, flowing effleurage strokes and gentle kneading that calm the nervous system and elevate circulation.',
  'The original relaxation massage: a Swedish massage at home uses long gliding strokes, kneading, and light tapping to ease muscle tension, improve circulation, and melt away everyday stress.', 8),
 ('aromatherapy-massage', 'Aromatherapy Massage', 'relaxation', 'Essential Oil Calm', 370, 'droplet',
- 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80',
+ '/images/services/aromatherapy-massage.jpg',
  'A calming full-body massage using blended essential oils chosen to ease stress, lift your mood, and relax the senses.',
  'Warm, nervous-system-soothing essential oil blends are massaged in with slow, rhythmic strokes in this aromatherapy massage at home — designed to melt stress away and leave your mind as relaxed as your body.', 9),
 ('sports-massage', 'Sports Massage', 'therapeutic', 'Athletic Recovery', 399, 'bolt',
@@ -157,11 +157,11 @@ END $seed$;
 DO $seed$ BEGIN
 IF NOT EXISTS (SELECT 1 FROM reviews) THEN
 INSERT INTO reviews (initials, reviewer_name, meta, body, helpful_count, sort_order) VALUES
-('SF', 'Solo Female Client', 'Local Guide · 10 Months Ago · Dubai Marina',
+('SF', 'Samira Farooq', 'Local Guide · 10 Months Ago · Dubai Marina',
  'Living alone in Dubai Marina, safety and professionalism are everything to me. My female therapist arrived right on time in 25 minutes with a spotless portable bed, sealed fresh towels, and soothing aromatherapy oils. Hands down the most respectful and relaxing home massage experience in Dubai.', 24, 1),
-('NM', 'New Mother (Female, JVC)', 'Local Guide · 10 Months Ago',
+('NM', 'Nadia Malik', 'Local Guide · 10 Months Ago · JVC',
  'As a new mom in JVC, leaving the house for a spa is nearly impossible. Their senior therapist tailored a gentle postnatal & Swedish session right in my bedroom while my baby napped. My lower back tension vanished completely. Truly a lifesaver!', 18, 2),
-('TB', 'Solo Female Client (Teacher, Bur Dubai)', 'Local Guide · 10 Months Ago',
+('TB', 'Tara Bennett', 'Local Guide · 10 Months Ago · Bur Dubai',
  'After standing in classrooms all week in Bur Dubai, I booked a 90-minute full body relaxation + foot reflexology session. Transparent pricing with zero extra travel charges, super polite WhatsApp booking team, and 5-star hotel quality.', 31, 3),
 ('SM', 'Sarah Mitchell', 'Local Guide · 10 Months Ago',
  'Booked an outcall massage to my Business Bay hotel after a 3-day conference. Better than the hotel spa itself and half the price! The therapist brought warm organic oils and calm spa music, and I slept 10 hours straight afterward.', 9, 4),

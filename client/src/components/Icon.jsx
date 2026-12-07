@@ -29,9 +29,16 @@ const PATHS = {
   upload: 'M12 16V4M7 9l5-5 5 5M4 20h16',
 };
 
-export function Icon({ name, className = 'w-5 h-5' }) {
+export function Icon({ name, className = 'w-5 h-5', solid = false }) {
   const d = PATHS[name];
   if (!d) return null;
+  if (solid) {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="1" strokeLinejoin="round" className={className}>
+        <path d={d} />
+      </svg>
+    );
+  }
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <path d={d} />

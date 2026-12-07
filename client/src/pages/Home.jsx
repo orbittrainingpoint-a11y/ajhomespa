@@ -122,7 +122,7 @@ export default function Home() {
                 </Link>
               </div>
               <div className="flex items-center gap-5 text-sm text-stone">
-                <span className="flex items-center gap-2"><Icon name="star" className="w-4 h-4 text-brass" /> 4.9 rated</span>
+                <span className="flex items-center gap-2"><Icon name="star" solid className="w-4 h-4 text-brass" /> 4.9 rated</span>
                 <span className="w-1 h-1 rounded-full bg-stone/40" />
                 <span>{services.length || 12} signature treatments</span>
                 <span className="w-1 h-1 rounded-full bg-stone/40" />
@@ -144,7 +144,7 @@ export default function Home() {
                 </div>
                 <p className="font-serif text-lg sm:text-3xl text-abyss mb-0.5 sm:mb-1">4.9 / 5</p>
                 <div className="hidden sm:flex gap-0.5 text-brass">
-                  {Array.from({ length: 5 }).map((_, i) => <Icon key={i} name="star" className="w-3.5 h-3.5" />)}
+                  {Array.from({ length: 5 }).map((_, i) => <Icon key={i} name="star" solid className="w-3.5 h-3.5" />)}
                 </div>
               </div>
 
@@ -403,7 +403,7 @@ export default function Home() {
           <GoogleGMark className="w-6 h-6" />
           <span className="font-serif text-2xl text-abyss">4.9</span>
           <div className="flex gap-0.5 text-brass">
-            {Array.from({ length: 5 }).map((_, i) => <Icon key={i} name="star" className="w-4 h-4" />)}
+            {Array.from({ length: 5 }).map((_, i) => <Icon key={i} name="star" solid className="w-4 h-4" />)}
           </div>
           <span className="text-sm text-stone">from 300+ verified reviews</span>
         </div>

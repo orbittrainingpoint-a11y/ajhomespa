@@ -32,7 +32,7 @@ export function ReviewCard({ review }) {
       </div>
       <div className="flex gap-0.5 text-brass mb-3">
         {Array.from({ length: 5 }).map((_, i) => (
-          <Icon key={i} name="star" className="w-4 h-4" />
+          <Icon key={i} name="star" solid className="w-4 h-4" />
         ))}
       </div>
       <p className="text-sm text-stone leading-relaxed flex-1">{review.text}</p>
