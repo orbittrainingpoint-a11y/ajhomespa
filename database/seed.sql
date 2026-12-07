@@ -133,14 +133,14 @@ END $seed$;
 DO $seed$ BEGIN
 IF NOT EXISTS (SELECT 1 FROM therapists) THEN
 INSERT INTO therapists (name, role, initials, years_experience, specialty, languages, bio, image_url, sort_order) VALUES
-('Junaid', 'Lead Therapist', 'JN', 9, 'Thai Massage · Deep Tissue', 'EN · Thai',
+('MJ', 'Lead Therapist', 'MJ', 9, 'Thai Massage · Deep Tissue', 'EN · Thai',
  'Our most requested clinical specialist, trained in traditional Thai stretching and cross-fiber deep tissue technique for executives and athletes alike.',
  '/images/therapists/junaid.jpg', 1),
 ('Ana', 'Senior Therapist', 'AN', 7, 'Swedish · Aromatherapy', 'EN · TL',
  'A warm, intuitive hand trusted by returning clients for flowing Swedish strokes and calming botanical oil blends.',
  '/images/therapists/ana.jpg', 2),
-('Alice', 'Relaxation Specialist', 'AL', 6, 'Hot Oil · Full Body Relaxation', 'EN · TL',
- 'Known for a slow, pressure-attuned rhythm that melts tension away, Alice is a favorite for end-of-week unwind sessions.',
+('Maya', 'Relaxation Specialist', 'MA', 6, 'Hot Oil · Full Body Relaxation', 'EN · TL',
+ 'Known for a slow, pressure-attuned rhythm that melts tension away, Maya is a favorite for end-of-week unwind sessions.',
  '/images/therapists/alice.jpg', 3),
 ('Aileen', 'Reflexology Specialist', 'AI', 8, 'Foot Reflexology · Four Hands', 'EN · TL',
  'Eight years mastering plantar acupressure and synchronized four-hands technique — a precise, detail-focused practitioner.',
