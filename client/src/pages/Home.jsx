@@ -346,7 +346,7 @@ export default function Home() {
                   <p className="text-sm text-brassDark font-medium mb-2">{t.title}</p>
                   <p className="text-sm text-stone leading-relaxed mb-4 flex-1">{t.bio}</p>
                   <button
-                    onClick={() => openBooking({ therapist: `${t.name || t.role} (${t.years} yrs · ${t.title})` })}
+                    onClick={() => openBooking({ therapist: `${t.name} (${t.title})` })}
                     className="brass-btn w-full py-2.5 rounded-full font-semibold text-sm"
                   >
                     Book Now

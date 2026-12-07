@@ -5,6 +5,29 @@ import { useLinks } from './LinksContext.jsx';
 
 const DURATIONS = [30, 60, 90, 120];
 
+function specialtyWords(text) {
+  return (text || '')
+    .toLowerCase()
+    .replace(/\bmassage\b/g, '')
+    .replace(/[·,/]/g, ' ')
+    .split(/\s+/)
+    .map((w) => w.trim())
+    .filter((w) => w.length > 2);
+}
+
+function matchesSpecialty(therapist, serviceName) {
+  if (!serviceName || !therapist.title) return true;
+  const a = specialtyWords(therapist.title);
+  const b = specialtyWords(serviceName);
+  return a.some((w1) => b.some((w2) => w1.includes(w2) || w2.includes(w1)));
+}
+
+function therapistsFor(therapists, serviceName) {
+  if (!serviceName) return therapists;
+  const matches = therapists.filter((t) => matchesSpecialty(t, serviceName));
+  return matches.length > 0 ? matches : therapists;
+}
+
 function buildWhatsAppMessage(form) {
   return [
     'Hi! I would like to book a treatment with AJ Home Spa Services.',
@@ -94,7 +117,19 @@ export function BookingModal({ isOpen, prefill, onClose }) {
                 <select
                   className="mt-1 w-full border border-sand rounded-xl px-3 py-2.5 bg-white text-sm"
                   value={form.serviceName || ''}
-                  onChange={(e) => setForm((f) => ({ ...f, serviceName: e.target.value }))}
+                  onChange={(e) => {
+                    const serviceName = e.target.value;
+                    setForm((f) => {
+                      const stillValid = therapistsFor(therapists, serviceName).some(
+                        (t) => `${t.name} (${t.title})` === f.therapistPreference
+                      );
+                      return {
+                        ...f,
+                        serviceName,
+                        therapistPreference: stillValid ? f.therapistPreference : 'No Preference',
+                      };
+                    });
+                  }}
                 >
                   <option value="">Select a treatment…</option>
                   {services.map((s) => (
@@ -127,9 +162,9 @@ export function BookingModal({ isOpen, prefill, onClose }) {
                   onChange={(e) => setForm((f) => ({ ...f, therapistPreference: e.target.value }))}
                 >
                   <option>No Preference</option>
-                  {therapists.map((t) => (
-                    <option key={t.id} value={`${t.role} (${t.years} yrs · ${t.title})`}>
-                      {t.role} ({t.years} yrs · {t.title})
+                  {therapistsFor(therapists, form.serviceName).map((t) => (
+                    <option key={t.id} value={`${t.name} (${t.title})`}>
+                      {t.name} — {t.role} ({t.years} yrs · {t.title})
                     </option>
                   ))}
                 </select>
