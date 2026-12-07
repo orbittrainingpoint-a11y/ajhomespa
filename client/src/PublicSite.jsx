@@ -4,6 +4,7 @@ import { Header } from './components/Header.jsx';
 import { Footer } from './components/Footer.jsx';
 import { WhatsAppButton } from './components/WhatsAppButton.jsx';
 import { BookingProvider } from './components/BookingContext.jsx';
+import { ScrollToTop } from './components/ScrollToTop.jsx';
 import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
 import Services from './pages/Services.jsx';
@@ -17,6 +18,7 @@ export default function PublicSite() {
   return (
     <LinksProvider>
       <BookingProvider>
+        <ScrollToTop />
         <div className="min-h-screen flex flex-col bg-linen text-ink">
           <Header />
           <main className="flex-1">
