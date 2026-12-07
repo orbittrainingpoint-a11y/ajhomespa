@@ -4,6 +4,7 @@ import { api } from '../lib/api.js';
 import { Icon, GoogleGMark } from '../components/Icon.jsx';
 import { ServiceCard } from '../components/ServiceCard.jsx';
 import { ReviewCard } from '../components/ReviewCard.jsx';
+import { RateListRow } from '../components/RateListRow.jsx';
 import { useBooking } from '../components/BookingContext.jsx';
 import { useLinks } from '../components/LinksContext.jsx';
 import { Seo } from '../components/Seo.jsx';
@@ -72,6 +73,7 @@ export default function Home() {
   const [reviews, setReviews] = useState([]);
   const [areas, setAreas] = useState([]);
   const [therapists, setTherapists] = useState([]);
+  const [packages, setPackages] = useState([]);
   const { openBooking } = useBooking();
   const links = useLinks();
 
@@ -80,6 +82,7 @@ export default function Home() {
     api.getReviews().then((r) => setReviews(r.slice(0, 3))).catch(() => {});
     api.getAreas().then(setAreas).catch(() => {});
     api.getTherapists().then(setTherapists).catch(() => {});
+    api.getPackages().then(setPackages).catch(() => {});
     api.getContent('home').then((c) => setContent((d) => ({ ...d, ...c }))).catch(() => {});
   }, []);
 
@@ -320,6 +323,37 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      {/* ================= RATE LIST ================= */}
+      {packages.length > 0 && (
+        <section className="bg-abyss text-ivory py-20">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <div className="text-center mb-12">
+              <div className="ornament mb-4">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brassLight">Transparent Pricing</span>
+              </div>
+              <h2 className="font-serif text-3xl sm:text-4xl">Our Full Rate List</h2>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12">
+              <div className="divide-y divide-ivory/10">
+                {packages.slice(0, 4).map((p) => (
+                  <RateListRow key={p.id} pkg={p} />
+                ))}
+              </div>
+              <div className="divide-y divide-ivory/10">
+                {packages.slice(4, 8).map((p) => (
+                  <RateListRow key={p.id} pkg={p} />
+                ))}
+              </div>
+            </div>
+            <div className="text-center mt-10">
+              <Link to="/rate-list" className="text-sm font-semibold text-brassLight hairline-strong px-6 py-3 rounded-full inline-flex items-center gap-2 hover:bg-white/5">
+                View Full Rate List ({packages.length} Treatments) <Icon name="arrowRight" className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ================= THERAPISTS ================= */}
       {therapists.length > 0 && (

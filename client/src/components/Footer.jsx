@@ -19,6 +19,7 @@ export function Footer() {
           <ul className="space-y-2 text-sm text-ivory/70">
             <li><Link to="/about" className="hover:text-brassLight">About Us</Link></li>
             <li><Link to="/services" className="hover:text-brassLight">Services</Link></li>
+            <li><Link to="/rate-list" className="hover:text-brassLight">Rate List</Link></li>
             <li><Link to="/blog" className="hover:text-brassLight">Blog</Link></li>
             <li><Link to="/contact#faq" className="hover:text-brassLight">FAQs</Link></li>
           </ul>
