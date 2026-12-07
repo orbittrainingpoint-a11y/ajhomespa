@@ -299,7 +299,7 @@ END $seed$;
 DO $seed$ BEGIN
 IF NOT EXISTS (SELECT 1 FROM site_links) THEN
 INSERT INTO site_links (id, phone, whatsapp, email, instagram, facebook, address) VALUES
-(1, '+971 50 357 8416', '971503578416', 'info@homemassagedubai.io', '@homemassagedubaii', '@homemassagedubai', 'Dubai Marina Dispatch Hub, Dubai — United Arab Emirates');
+(1, '+971 56 951 6791', '971569516791', 'info@homemassagedubai.io', '@homemassagedubaii', '@homemassagedubai', 'Dubai Marina Dispatch Hub, Dubai — United Arab Emirates');
 END IF;
 END $seed$;
 

@@ -131,8 +131,8 @@ export const adminApi = {
 
 // Fallback defaults, used only until /api/links has loaded.
 export const BRAND = {
-  phone: '+971 50 357 8416',
-  whatsapp: '971503578416',
+  phone: '+971 56 951 6791',
+  whatsapp: '971569516791',
   email: 'info@homemassagedubai.io',
   instagram: '@homemassagedubaii',
   facebook: '@homemassagedubai',
