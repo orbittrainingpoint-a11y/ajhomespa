@@ -66,7 +66,7 @@ export default function BlogPost() {
 
   return (
     <div>
-      <Seo title={metaTitle} description={metaDescription} path={`/blog/${post.slug}`} schema={schema} />
+      <Seo title={metaTitle} description={metaDescription} path={`/blog/${post.slug}`} schema={schema} image={post.coverImageUrl} />
 
       <section className="relative overflow-hidden py-28">
         <img src={post.coverImageUrl} alt="" className="absolute inset-0 w-full h-full object-cover" />

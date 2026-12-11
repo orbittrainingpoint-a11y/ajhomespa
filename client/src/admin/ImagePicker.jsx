@@ -78,7 +78,7 @@ export default function ImagePicker({ value, onChange, label }) {
           <div className="bg-white rounded-2xl shadow-xl max-w-3xl w-full max-h-[80vh] overflow-y-auto p-6" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-serif text-lg text-ink">Media Library</h3>
-              <button type="button" onClick={() => setLibraryOpen(false)} className="text-stone hover:text-ink">
+              <button type="button" onClick={() => setLibraryOpen(false)} aria-label="Close media library" className="text-stone hover:text-ink">
                 <Icon name="close" className="w-5 h-5" />
               </button>
             </div>

@@ -115,18 +115,21 @@ export default function Contact() {
                 <div className="grid grid-cols-2 gap-4">
                   <input
                     placeholder="Full Name"
+                    aria-label="Full Name"
                     className="border border-sand rounded-xl px-3 py-2.5 text-sm"
                     value={form.fullName}
                     onChange={(e) => setForm((f) => ({ ...f, fullName: e.target.value }))}
                   />
                   <input
                     placeholder="Phone Number"
+                    aria-label="Phone Number"
                     className="border border-sand rounded-xl px-3 py-2.5 text-sm"
                     value={form.phone}
                     onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
                   />
                 </div>
                 <select
+                  aria-label="Dubai area"
                   className="w-full border border-sand rounded-xl px-3 py-2.5 text-sm bg-white"
                   value={form.dubaiArea}
                   onChange={(e) => setForm((f) => ({ ...f, dubaiArea: e.target.value }))}
@@ -138,12 +141,14 @@ export default function Contact() {
                 </select>
                 <input
                   placeholder="Treatment of Interest"
+                  aria-label="Treatment of Interest"
                   className="w-full border border-sand rounded-xl px-3 py-2.5 text-sm"
                   value={form.serviceName}
                   onChange={(e) => setForm((f) => ({ ...f, serviceName: e.target.value }))}
                 />
                 <textarea
                   placeholder="Notes (optional)"
+                  aria-label="Notes (optional)"
                   rows={3}
                   className="w-full border border-sand rounded-xl px-3 py-2.5 text-sm"
                   value={form.notes}

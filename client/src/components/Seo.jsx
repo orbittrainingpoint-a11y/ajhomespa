@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 
 const SITE_NAME = 'AJ Home Spa Services';
-const SITE_URL = 'https://ajhomespaservices.com';
+const SITE_URL = 'https://ajhomespa.ae';
+const DEFAULT_IMAGE = `${SITE_URL}/images/about/team.jpg`;
 
 function setMeta(attr, key, content) {
   if (!content) return;
@@ -30,8 +31,12 @@ function setLink(rel, href) {
  * JSON-LD schema.org scripts. Schema scripts are tagged data-seo so they are
  * cleanly removed/replaced on navigation instead of piling up in <head>.
  */
-export function Seo({ title, description, path = '', schema }) {
+export function Seo({ title, description, path = '', schema, image }) {
   useEffect(() => {
+    const absImage = image
+      ? image.startsWith('http') ? image : `${SITE_URL}${image}`
+      : DEFAULT_IMAGE;
+
     if (title) document.title = title;
     setMeta('name', 'description', description);
     setMeta('property', 'og:title', title);
@@ -39,6 +44,11 @@ export function Seo({ title, description, path = '', schema }) {
     setMeta('property', 'og:url', `${SITE_URL}${path}`);
     setMeta('property', 'og:site_name', SITE_NAME);
     setMeta('property', 'og:type', 'website');
+    setMeta('property', 'og:image', absImage);
+    setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:title', title);
+    setMeta('name', 'twitter:description', description);
+    setMeta('name', 'twitter:image', absImage);
     setLink('canonical', `${SITE_URL}${path}`);
 
     document.head.querySelectorAll('script[data-seo]').forEach((el) => el.remove());

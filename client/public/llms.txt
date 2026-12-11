@@ -1,0 +1,21 @@
+# AJ Home Spa Services
+
+> On-demand, five-star mobile massage and spa therapy delivered to homes and hotels across Dubai. DHA-trained, fully insured therapists, male or female on request, available 24/7 with a 20–35 minute arrival window.
+
+## Core pages
+
+- [Services](https://ajhomespa.ae/services): Full menu of massage and spa treatments offered at the client's location.
+- [Rate List](https://ajhomespa.ae/rate-list): Pricing by treatment and session duration.
+- [About](https://ajhomespa.ae/about): Company background, therapist roster, and credentials.
+- [Contact](https://ajhomespa.ae/contact): Dubai coverage areas, phone, WhatsApp, and contact form.
+- [Blog](https://ajhomespa.ae/blog): Articles on massage types, home-spa wellness, and treatment guides.
+
+## Booking
+
+- [Book via WhatsApp](https://wa.me/971569516791): The primary booking channel. Message with the desired treatment, duration, and Dubai area for same-day scheduling.
+- Phone: +971 56 951 6791
+- Email: info@homemassagedubai.io
+
+## Optional
+
+- [XML sitemap](https://ajhomespa.ae/sitemap.xml): Machine-readable list of all indexed pages, generated dynamically from current services and blog posts.

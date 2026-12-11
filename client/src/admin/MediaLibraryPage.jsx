@@ -97,7 +97,7 @@ export default function MediaLibraryPage() {
                   <button onClick={() => copyUrl(m)} className="text-[11px] font-semibold text-abyss px-2 py-1 hairline rounded-full hover:bg-sand/50 flex-1">
                     {copiedId === m.id ? 'Copied!' : 'Copy URL'}
                   </button>
-                  <button onClick={() => handleDelete(m)} className="text-[11px] font-semibold text-oxblood px-2 py-1 hairline rounded-full hover:bg-oxblood/5">
+                  <button onClick={() => handleDelete(m)} aria-label="Delete image" className="text-[11px] font-semibold text-oxblood px-2 py-1 hairline rounded-full hover:bg-oxblood/5">
                     <Icon name="trash" className="w-3 h-3" />
                   </button>
                 </div>

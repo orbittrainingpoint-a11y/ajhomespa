@@ -9,6 +9,7 @@ import { useBooking } from '../components/BookingContext.jsx';
 import { useLinks } from '../components/LinksContext.jsx';
 import { SERVICE_DETAILS } from '../data/serviceDetails.js';
 import { breadcrumbSchema, serviceSchema, faqSchema } from '../lib/schema.js';
+import { trackEvent } from '../lib/analytics.js';
 
 const TRUST_STRIP = [
   { icon: 'clock', text: '20–35 Min Arrival' },
@@ -80,7 +81,7 @@ export default function ServiceDetail() {
 
   return (
     <div>
-      <Seo title={metaTitle} description={metaDescription} path={`/services/${service.slug}`} schema={schema} />
+      <Seo title={metaTitle} description={metaDescription} path={`/services/${service.slug}`} schema={schema} image={service.imageUrl} />
 
       <section className="relative overflow-hidden py-24">
         <img src={service.imageUrl} alt={`${service.title} at home in Dubai`} className="absolute inset-0 w-full h-full object-cover" />
@@ -276,6 +277,7 @@ export default function ServiceDetail() {
               href={`https://wa.me/${(links.whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent(`Hi! I would like to book a ${service.title}.`)}`}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', { source: 'service_detail', service: service.title })}
               className="hairline-strong px-7 py-3.5 rounded-full font-semibold text-sm inline-flex items-center gap-2 hover:bg-sand/60"
             >
               <Icon name="whatsapp" className="w-4 h-4" /> WhatsApp Us

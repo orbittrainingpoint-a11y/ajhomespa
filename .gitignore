@@ -7,5 +7,6 @@ dist/
 .DS_Store
 Thumbs.db
 database/pglite-server/data/
+assets-original/
 server/uploads/*
 !server/uploads/.gitkeep

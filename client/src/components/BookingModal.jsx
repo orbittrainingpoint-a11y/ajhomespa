@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api.js';
+import { trackEvent } from '../lib/analytics.js';
 import { Icon } from './Icon.jsx';
 import { useLinks } from './LinksContext.jsx';
 
@@ -78,6 +79,11 @@ export function BookingModal({ isOpen, prefill, onClose }) {
     const message = buildWhatsAppMessage(form);
     const url = `https://wa.me/${(links.whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
     setWaUrl(url);
+    trackEvent('book_now_submit', {
+      service: form.serviceName,
+      duration_minutes: form.durationMinutes,
+      area: form.dubaiArea,
+    });
     window.open(url, '_blank', 'noopener');
     setStatus('success');
     api.createBooking({ ...form, priceAed: null }).catch(() => {
@@ -91,7 +97,7 @@ export function BookingModal({ isOpen, prefill, onClose }) {
         className="relative w-full max-w-lg bg-linen rounded-3xl hairline-strong shadow-2xl max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <button onClick={onClose} className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center hairline hover:bg-sand">
+        <button onClick={onClose} aria-label="Close booking form" className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center hairline hover:bg-sand">
           <Icon name="close" className="w-4 h-4 text-ink" />
         </button>
         <div className="p-7 sm:p-9">
@@ -113,8 +119,9 @@ export function BookingModal({ isOpen, prefill, onClose }) {
               <p className="text-stone text-sm mb-5">Fill this in and we'll open WhatsApp with your request ready to send to our concierge.</p>
 
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wide text-stone">Treatment</label>
+                <label htmlFor="booking-service" className="text-xs font-semibold uppercase tracking-wide text-stone">Treatment</label>
                 <select
+                  id="booking-service"
                   className="mt-1 w-full border border-sand rounded-xl px-3 py-2.5 bg-white text-sm"
                   value={form.serviceName || ''}
                   onChange={(e) => {
@@ -155,8 +162,9 @@ export function BookingModal({ isOpen, prefill, onClose }) {
               </div>
 
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wide text-stone">Therapist Preference</label>
+                <label htmlFor="booking-therapist" className="text-xs font-semibold uppercase tracking-wide text-stone">Therapist Preference</label>
                 <select
+                  id="booking-therapist"
                   className="mt-1 w-full border border-sand rounded-xl px-3 py-2.5 bg-white text-sm"
                   value={form.therapistPreference || 'No Preference'}
                   onChange={(e) => setForm((f) => ({ ...f, therapistPreference: e.target.value }))}
@@ -172,8 +180,9 @@ export function BookingModal({ isOpen, prefill, onClose }) {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wide text-stone">Dubai Area</label>
+                  <label htmlFor="booking-area" className="text-xs font-semibold uppercase tracking-wide text-stone">Dubai Area</label>
                   <select
+                    id="booking-area"
                     className="mt-1 w-full border border-sand rounded-xl px-3 py-2.5 bg-white text-sm"
                     value={form.dubaiArea || ''}
                     onChange={(e) => setForm((f) => ({ ...f, dubaiArea: e.target.value }))}
@@ -185,8 +194,9 @@ export function BookingModal({ isOpen, prefill, onClose }) {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wide text-stone">Preferred Time</label>
+                  <label htmlFor="booking-time" className="text-xs font-semibold uppercase tracking-wide text-stone">Preferred Time</label>
                   <input
+                    id="booking-time"
                     type="datetime-local"
                     className="mt-1 w-full border border-sand rounded-xl px-3 py-2.5 bg-white text-sm"
                     value={form.preferredTime || ''}

@@ -18,6 +18,7 @@ import imagesRouter from './routes/images.js';
 import blogRouter from './routes/blog.js';
 import authRouter from './routes/auth.js';
 import adminRouter from './routes/admin.js';
+import sitemapRouter from './routes/sitemap.js';
 
 dotenv.config();
 
@@ -30,6 +31,7 @@ app.use(express.json());
 app.use('/uploads', express.static(join(__dirname, '..', 'uploads')));
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
+app.use('/sitemap.xml', sitemapRouter);
 
 app.use('/api/services', servicesRouter);
 app.use('/api/packages', packagesRouter);

@@ -48,7 +48,12 @@ export function Header() {
           </button>
         </div>
 
-        <button className="lg:hidden w-10 h-10 flex items-center justify-center" onClick={() => setOpen((o) => !o)}>
+        <button
+          className="lg:hidden w-10 h-10 flex items-center justify-center"
+          onClick={() => setOpen((o) => !o)}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+        >
           <Icon name={open ? 'close' : 'menu'} className="w-6 h-6 text-abyss" />
         </button>
       </div>
