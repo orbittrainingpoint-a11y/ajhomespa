@@ -86,6 +86,7 @@ export default function Home() {
   const [packages, setPackages] = useState([]);
   const [locations, setLocations] = useState([]);
   const [faqs, setFaqs] = useState([]);
+  const [caseStudies, setCaseStudies] = useState([]);
   const { openBooking } = useBooking();
   const links = useLinks();
 
@@ -97,6 +98,7 @@ export default function Home() {
     api.getPackages().then(setPackages).catch(() => {});
     api.getLocations().then(setLocations).catch(() => {});
     api.getFaqs().then((f) => setFaqs(f.slice(0, 8))).catch(() => {});
+    api.getCaseStudies().then((c) => setCaseStudies(c.slice(0, 3))).catch(() => {});
     api.getContent('home').then((c) => setContent((d) => ({ ...d, ...c }))).catch(() => {});
   }, []);
 
@@ -407,6 +409,86 @@ export default function Home() {
         </section>
       )}
 
+      {/* ================= PRICING OVERVIEW ================= */}
+      <section className="max-w-5xl mx-auto px-5 sm:px-8 py-20">
+        <div className="text-center mb-10">
+          <div className="ornament mb-4">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brassDark">Pricing, Explained</span>
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl text-abyss">How Much Does a Home Massage Cost in Dubai?</h2>
+        </div>
+        <div className="space-y-5 text-stone leading-relaxed text-[15px] sm:text-base">
+          <p>
+            Home massage prices in Dubai with AJ Home Spa Services start from AED 155 for a 30-minute foot massage and run
+            from roughly AED 195 to AED 215 for a 30-minute session on most full-body treatments — Swedish, relaxation,
+            full body, aromatherapy, hot oil, Thai, deep tissue, and sports massage — scaling up to AED 574 for a full
+            120-minute session. Two-person treatments such as couple massage and four hands massage start from AED 365
+            for 30 minutes and reach AED 955 for 120 minutes, since two therapists and two full setups are included in
+            that single rate.
+          </p>
+          <p>
+            Every price already includes the therapist's travel to your home, villa, hotel, or office anywhere in Dubai,
+            the full hotel-grade bed and linen setup, warmed oils, and your choice of a male or female therapist — there
+            is no separate call-out fee, no area surcharge for Palm Jumeirah or Damac Hills 2 versus Karama or Deira, and
+            no tip expected on top of the quoted rate. Payment is settled after your session is complete, never before,
+            so you know exactly what a home massage near you will cost before your therapist ever arrives.
+          </p>
+          <p>
+            First-time clients receive 20% off their very first booking across any treatment on our menu, and we welcome
+            recurring weekly or biweekly bookings for clients building a regular wellness routine. See our full{' '}
+            <Link to="/rate-list" className="underline hover:text-brassDark font-medium">rate list</Link> for every
+            duration and treatment, or message our 24/7 WhatsApp concierge for an exact, no-obligation quote for your
+            specific area and preferred time before you book.
+          </p>
+        </div>
+      </section>
+
+      {/* ================= SAFETY & LEGALITY ================= */}
+      <section className="bg-sand/40 py-20">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8">
+          <div className="text-center mb-10">
+            <div className="ornament mb-4">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brassDark">Licensed & Insured</span>
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl text-abyss">Is Home Massage Legal and Safe in Dubai?</h2>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="space-y-5 text-stone leading-relaxed text-[15px] sm:text-base">
+              <p>
+                Yes — home massage in Dubai is legal and widely practiced when delivered by a properly licensed operator.
+                AJ Home Spa Services therapists are trained to Dubai Health Authority (DHA) and Ministry of Health and
+                Prevention (MOHAP) wellness standards, background-verified before joining our roster, and fully insured
+                for every single appointment, whether delivered at a private home, villa, hotel suite, or serviced
+                apartment anywhere in Dubai.
+              </p>
+              <p>
+                Each therapist carries verified identification you can check on arrival, brings freshly sanitized
+                equipment and hospital-grade linens to every appointment, and never reuses oils, towels, or tools between
+                clients. We also respect every client's therapist-gender preference at no extra cost, offer a joint
+                consultation before any session begins, and welcome feedback after every visit to keep our standard
+                consistent across all twelve treatments we offer.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-4 content-start">
+              {[
+                { icon: 'shield', title: 'DHA & MOHAP Trained', text: 'Every therapist meets Dubai\'s official wellness and safety standards.' },
+                { icon: 'check', title: 'Background-Verified', text: 'Identity and certification checked before anyone joins our roster.' },
+                { icon: 'star', title: 'Fully Insured', text: 'Every appointment, every treatment, every Dubai area we serve.' },
+                { icon: 'heart', title: 'Gender Choice Respected', text: 'Request a male or female therapist at no additional charge.' },
+              ].map((b) => (
+                <div key={b.title} className="hairline rounded-2xl p-4 bg-white shadow-sm">
+                  <div className="w-9 h-9 rounded-full bg-sand flex items-center justify-center text-brassDark mb-3">
+                    <Icon name={b.icon} className="w-4 h-4" />
+                  </div>
+                  <p className="text-sm font-semibold text-ink mb-1">{b.title}</p>
+                  <p className="text-xs text-stone leading-relaxed">{b.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ================= THERAPISTS ================= */}
       {therapists.length > 0 && (
         <section className="max-w-7xl mx-auto px-5 sm:px-8 py-20">
@@ -525,6 +607,45 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* ================= CASE STUDIES TEASER ================= */}
+      {caseStudies.length > 0 && (
+        <section className="bg-sand/40 py-20">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8">
+            <div className="text-center mb-12">
+              <div className="ornament mb-4">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brassDark">Real Client Journeys</span>
+              </div>
+              <h2 className="font-serif text-3xl sm:text-4xl text-abyss">How Clients Across Dubai Use Home Massage</h2>
+              <p className="text-stone text-sm max-w-xl mx-auto mt-4">
+                Illustrative scenarios showing how different clients — from jet-lagged travelers to busy parents — fit
+                a home massage into their routine.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              {caseStudies.map((cs) => (
+                <Link key={cs.slug} to={`/case-studies/${cs.slug}`} className="group hairline rounded-2xl overflow-hidden bg-white shadow-sm hover:border-brass transition-colors flex flex-col">
+                  {cs.coverImageUrl && (
+                    <div className="relative h-40 overflow-hidden">
+                      <img src={cs.coverImageUrl} alt={cs.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                    </div>
+                  )}
+                  <div className="p-5 flex flex-col flex-1">
+                    <span className="text-xs font-semibold uppercase tracking-wide text-brassDark mb-1">{cs.areaName} · {cs.serviceName}</span>
+                    <p className="font-serif text-lg text-ink mb-2">{cs.title}</p>
+                    <p className="text-sm text-stone leading-relaxed flex-1">{cs.summary}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+            <div className="text-center mt-10">
+              <Link to="/case-studies" className="text-sm font-semibold text-abyss hairline-strong px-6 py-3 rounded-full inline-flex items-center gap-2 hover:bg-white">
+                View All Case Studies <Icon name="arrowRight" className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ================= FAQ ================= */}
       {faqs.length > 0 && (

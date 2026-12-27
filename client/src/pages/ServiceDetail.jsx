@@ -18,6 +18,21 @@ const TRUST_STRIP = [
   { icon: 'check', text: '24/7 Availability' },
 ];
 
+const AREA_LINKS = [
+  { slug: 'dubai-marina', name: 'Dubai Marina' },
+  { slug: 'downtown-dubai', name: 'Downtown Dubai' },
+  { slug: 'business-bay', name: 'Business Bay' },
+  { slug: 'palm-jumeirah', name: 'Palm Jumeirah' },
+  { slug: 'jlt', name: 'JLT' },
+  { slug: 'al-barsha', name: 'Al Barsha' },
+  { slug: 'jvc', name: 'JVC' },
+  { slug: 'silicon-oasis', name: 'Silicon Oasis' },
+  { slug: 'karama', name: 'Karama' },
+  { slug: 'deira', name: 'Deira' },
+  { slug: 'satwa', name: 'Satwa' },
+  { slug: 'damac-hills-2', name: 'Damac Hills 2' },
+];
+
 export default function ServiceDetail() {
   const { slug } = useParams();
   const { openBooking } = useBooking();
@@ -231,14 +246,63 @@ export default function ServiceDetail() {
           </div>
         )}
 
+        {extra.pricingTiers && (
+          <div className="mb-14">
+            <h2 className="font-serif text-2xl text-abyss mb-3">{service.title} Pricing Guide</h2>
+            <p className="text-stone leading-relaxed text-sm mb-5">
+              {extra.pricingNote || `Every ${service.title.toLowerCase()} session includes travel, full equipment, and setup — there is no call-out fee and no surcharge for any Dubai area. Payment is settled after your session, not before.`}
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              {extra.pricingTiers.map((t) => (
+                <div key={t.minutes} className="hairline rounded-2xl p-4 bg-white shadow-sm text-center">
+                  <p className="text-xs uppercase tracking-wide text-stone mb-1">{t.minutes} Minutes</p>
+                  <p className="font-serif text-xl text-abyss">AED {t.priceAed}</p>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-stone/70 mt-4">
+              Rates shown are for a single-person session. See our <Link to="/rate-list" className="underline hover:text-brassDark">full rate list</Link> for every treatment and duration, or message our concierge to confirm your exact total before booking.
+            </p>
+          </div>
+        )}
+
+        {extra.deepDive && (
+          <div className="mb-14">
+            <h2 className="font-serif text-2xl text-abyss mb-6">Everything to Know About {service.title}</h2>
+            <div className="space-y-8">
+              {extra.deepDive.map((d) => (
+                <div key={d.heading}>
+                  <h3 className="font-serif text-lg text-ink mb-2">{d.heading}</h3>
+                  <p className="text-stone leading-relaxed text-sm">{d.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div className="mb-14">
           <h2 className="font-serif text-2xl text-abyss mb-6">{service.title} Near You in Dubai</h2>
-          <p className="text-stone leading-relaxed text-sm">
+          <p className="text-stone leading-relaxed text-sm mb-5">
             We deliver {service.title.toLowerCase()} at home across Dubai Marina, Downtown Dubai, JBR, Business Bay,
             Palm Jumeirah, Jumeirah, JLT, Al Barsha, JVC, Silicon Oasis, Karama, Deira, Satwa, and Damac Hills 2 — with
             a 20–35 minute arrival window, 24 hours a day. Every therapist is background-verified, fully insured, and
             trained to DHA and MOHAP wellness standards, with a male or female therapist available on request.
           </p>
+          {extra.localNote && (
+            <p className="text-stone leading-relaxed text-sm mb-5">{extra.localNote}</p>
+          )}
+          <p className="text-stone leading-relaxed text-sm mb-5">
+            Whichever district you book from, pricing never changes — there is no Marina surcharge, no Palm Jumeirah
+            premium, and no extra callout fee for Damac Hills 2 or Silicon Oasis. Each area page below covers the
+            building-access notes and most-requested treatments specific to that neighborhood:
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {AREA_LINKS.map((a) => (
+              <Link key={a.slug} to={`/areas/${a.slug}`} className="text-xs font-medium text-brassDark bg-sand/60 px-3 py-1.5 rounded-full hover:bg-sand">
+                {service.title} in {a.name}
+              </Link>
+            ))}
+          </div>
           <ul className="flex flex-wrap gap-2 mt-5">
             {keywords.map((k) => (
               <li key={k} className="text-xs text-brassDark bg-sand/60 px-3 py-1.5 rounded-full">{k}</li>
