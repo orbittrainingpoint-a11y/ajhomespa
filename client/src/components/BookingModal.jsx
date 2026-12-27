@@ -62,7 +62,7 @@ export function BookingModal({ isOpen, prefill, onClose }) {
       serviceName: prefill.service || '',
       durationMinutes: 60,
       therapistPreference: prefill.therapist || 'No Preference',
-      dubaiArea: '',
+      dubaiArea: prefill.area || '',
       preferredTime: '',
     });
   }, [isOpen, prefill]);

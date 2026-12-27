@@ -59,6 +59,10 @@ export const api = {
   getImages: () => request('/images'),
   getBlogPosts: () => request('/blog'),
   getBlogPost: (slug) => request(`/blog/${slug}`),
+  getLocations: () => request('/locations'),
+  getLocation: (slug) => request(`/locations/${slug}`),
+  getCaseStudies: () => request('/case-studies'),
+  getCaseStudy: (slug) => request(`/case-studies/${slug}`),
 };
 
 export const auth = {

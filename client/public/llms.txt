@@ -5,10 +5,12 @@
 ## Core pages
 
 - [Services](https://ajhomespa.ae/services): Full menu of massage and spa treatments offered at the client's location.
+- [Areas We Cover](https://ajhomespa.ae/areas): Dubai neighborhoods served, each with its own page covering local access notes and arrival time.
 - [Rate List](https://ajhomespa.ae/rate-list): Pricing by treatment and session duration.
 - [About](https://ajhomespa.ae/about): Company background, therapist roster, and credentials.
 - [Contact](https://ajhomespa.ae/contact): Dubai coverage areas, phone, WhatsApp, and contact form.
 - [Blog](https://ajhomespa.ae/blog): Articles on massage types, home-spa wellness, and treatment guides.
+- [Case Studies](https://ajhomespa.ae/case-studies): Illustrative client-journey examples by scenario (travel recovery, couples, hotel guests).
 
 ## Booking
 

@@ -213,7 +213,65 @@ CREATE TABLE IF NOT EXISTS blog_posts (
   updated_at       TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+-- -------------------------------------------------------------------------
+-- Location (area) landing pages — one per Dubai district, each with its own
+-- unique local content (not a templated city-name swap)
+-- -------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS location_pages (
+  id                     SERIAL PRIMARY KEY,
+  slug                   TEXT NOT NULL UNIQUE,
+  area_name              TEXT NOT NULL,
+  eta_text               TEXT NOT NULL,
+  hero_tagline           TEXT NOT NULL,
+  intro                  TEXT NOT NULL,
+  landmarks              TEXT NOT NULL,
+  local_life             TEXT NOT NULL,
+  access_notes           TEXT NOT NULL,
+  popular_service_slugs  TEXT[] NOT NULL DEFAULT '{}',
+  meta_title             TEXT NOT NULL,
+  meta_description       TEXT NOT NULL,
+  sort_order             INTEGER NOT NULL DEFAULT 0,
+  is_active              BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at             TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS location_faqs (
+  id           SERIAL PRIMARY KEY,
+  location_id  INTEGER NOT NULL REFERENCES location_pages(id) ON DELETE CASCADE,
+  question     TEXT NOT NULL,
+  answer       TEXT NOT NULL,
+  sort_order   INTEGER NOT NULL DEFAULT 0
+);
+
+-- -------------------------------------------------------------------------
+-- Case studies / persona pages — illustrative client-journey content used
+-- for long-tail, intent-rich search queries
+-- -------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS case_studies (
+  id               SERIAL PRIMARY KEY,
+  slug             TEXT NOT NULL UNIQUE,
+  title            TEXT NOT NULL,
+  persona          TEXT NOT NULL,
+  area_name        TEXT,
+  service_name     TEXT NOT NULL,
+  summary          TEXT NOT NULL,
+  challenge        TEXT NOT NULL,
+  approach         TEXT NOT NULL,
+  outcome          TEXT NOT NULL,
+  cover_image_url  TEXT NOT NULL,
+  sort_order       INTEGER NOT NULL DEFAULT 0,
+  is_active        BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at       TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Lets new FAQs be added later with ON CONFLICT (question) DO NOTHING,
+-- without disturbing FAQs an admin has already edited in place.
+CREATE UNIQUE INDEX IF NOT EXISTS idx_faqs_question_unique ON faqs(question);
+
 CREATE INDEX IF NOT EXISTS idx_services_category ON services(category) WHERE is_active;
 CREATE INDEX IF NOT EXISTS idx_bookings_created_at ON bookings(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_contact_requests_created_at ON contact_requests(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_blog_posts_published_at ON blog_posts(published_at DESC) WHERE is_published;
+CREATE INDEX IF NOT EXISTS idx_location_pages_sort ON location_pages(sort_order) WHERE is_active;
+CREATE INDEX IF NOT EXISTS idx_location_faqs_location ON location_faqs(location_id);
+CREATE INDEX IF NOT EXISTS idx_case_studies_sort ON case_studies(sort_order) WHERE is_active;

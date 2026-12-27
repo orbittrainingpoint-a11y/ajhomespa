@@ -5,10 +5,20 @@ import { Icon, GoogleGMark } from '../components/Icon.jsx';
 import { ServiceCard } from '../components/ServiceCard.jsx';
 import { ReviewCard } from '../components/ReviewCard.jsx';
 import { RateListRow } from '../components/RateListRow.jsx';
+import { FaqAccordion } from '../components/FaqAccordion.jsx';
 import { useBooking } from '../components/BookingContext.jsx';
 import { useLinks } from '../components/LinksContext.jsx';
 import { Seo } from '../components/Seo.jsx';
-import { businessSchema, serviceListSchema } from '../lib/schema.js';
+import { businessSchema, serviceListSchema, faqSchema } from '../lib/schema.js';
+
+const COMPARISON = [
+  { topic: 'Travel time', home: 'None — the therapist comes to you', spa: 'Round trip plus parking or a taxi both ways' },
+  { topic: 'Waiting room', home: 'Never — you start at the time confirmed', spa: 'Common if the spa is running behind' },
+  { topic: 'Privacy', home: 'Your own room, your own pace', spa: 'Shared facilities, treatment-room turnover' },
+  { topic: 'Hours', home: 'True 24/7, including 2am arrivals', spa: 'Fixed opening hours, usually closed by 10–11pm' },
+  { topic: 'Couples sessions', home: 'Two therapists, one room, your choice of space', spa: 'Subject to a couples suite being free' },
+  { topic: 'Pricing', home: 'One transparent figure, no tipping expected', spa: 'Listed price plus travel, parking, and a tip' },
+];
 
 const TRUST = [
   { icon: 'clock', title: '20–35 Min Arrival', text: 'Dispatched from hubs across Dubai' },
@@ -74,6 +84,8 @@ export default function Home() {
   const [areas, setAreas] = useState([]);
   const [therapists, setTherapists] = useState([]);
   const [packages, setPackages] = useState([]);
+  const [locations, setLocations] = useState([]);
+  const [faqs, setFaqs] = useState([]);
   const { openBooking } = useBooking();
   const links = useLinks();
 
@@ -83,15 +95,19 @@ export default function Home() {
     api.getAreas().then(setAreas).catch(() => {});
     api.getTherapists().then(setTherapists).catch(() => {});
     api.getPackages().then(setPackages).catch(() => {});
+    api.getLocations().then(setLocations).catch(() => {});
+    api.getFaqs().then((f) => setFaqs(f.slice(0, 8))).catch(() => {});
     api.getContent('home').then((c) => setContent((d) => ({ ...d, ...c }))).catch(() => {});
   }, []);
 
   const bannerService = services.find((s) => s.title === 'Full Body Massage');
   const tileServices = services.filter((s) => FEATURED_TILE_TITLES.includes(s.title));
 
-  const schema = services.length
-    ? [businessSchema(links), serviceListSchema(services)]
-    : businessSchema(links);
+  const schema = [
+    businessSchema(links),
+    ...(services.length ? [serviceListSchema(services)] : []),
+    ...(faqs.length ? [faqSchema(faqs.map((f) => ({ q: f.question, a: f.answer })))] : []),
+  ];
 
   return (
     <div>
@@ -324,6 +340,42 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ================= AREAS WE COVER ================= */}
+      {locations.length > 0 && (
+        <section className="bg-sand/40 py-20">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8">
+            <div className="text-center mb-12">
+              <div className="ornament mb-4">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brassDark">Dubai-Wide Coverage</span>
+              </div>
+              <h2 className="font-serif text-3xl sm:text-4xl text-abyss">Areas We Cover Across Dubai</h2>
+              <p className="text-stone text-sm max-w-xl mx-auto mt-4">
+                Each area has its own page — local landmarks, building access notes, and the treatments booked
+                most often there.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+              {locations.map((loc) => (
+                <Link
+                  key={loc.id}
+                  to={`/areas/${loc.slug}`}
+                  className="group bg-white rounded-2xl p-4 hairline hover:border-brass shadow-sm transition text-center"
+                >
+                  <Icon name="mapPin" className="w-5 h-5 text-brassDark mx-auto mb-2" />
+                  <p className="text-sm font-semibold text-ink leading-tight">{loc.areaName}</p>
+                  <p className="text-xs text-stone mt-1">{loc.etaText}</p>
+                </Link>
+              ))}
+            </div>
+            <div className="text-center mt-10">
+              <Link to="/areas" className="text-sm font-semibold text-abyss hairline-strong px-6 py-3 rounded-full inline-flex items-center gap-2 hover:bg-white">
+                View All Area Pages <Icon name="arrowRight" className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ================= RATE LIST ================= */}
       {packages.length > 0 && (
         <section className="bg-abyss text-ivory py-20">
@@ -425,6 +477,32 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ================= HOME MASSAGE VS SPA ================= */}
+      <section className="max-w-5xl mx-auto px-5 sm:px-8 py-20">
+        <div className="text-center mb-12">
+          <div className="ornament mb-4">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brassDark">An Honest Comparison</span>
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl text-abyss">Home Massage vs. a Spa Visit</h2>
+        </div>
+        <div className="rounded-3xl overflow-hidden hairline-strong shadow-sm">
+          <div className="grid grid-cols-3 bg-abyss text-ivory text-xs sm:text-sm font-semibold uppercase tracking-wide">
+            <div className="p-4"> </div>
+            <div className="p-4 text-brassLight">At Home With Us</div>
+            <div className="p-4 text-ivory/60">A Spa Visit</div>
+          </div>
+          {COMPARISON.map((row, i) => (
+            <div key={row.topic} className={`grid grid-cols-3 text-xs sm:text-sm ${i % 2 === 0 ? 'bg-white' : 'bg-sand/30'}`}>
+              <div className="p-4 font-semibold text-ink">{row.topic}</div>
+              <div className="p-4 text-stone flex items-start gap-2">
+                <Icon name="check" className="w-4 h-4 text-brassDark shrink-0 mt-0.5" /> {row.home}
+              </div>
+              <div className="p-4 text-stone/70">{row.spa}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* ================= REVIEWS SHOWCASE ================= */}
       <section className="max-w-7xl mx-auto px-5 sm:px-8 py-20">
         <div className="text-center mb-10">
@@ -447,6 +525,24 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* ================= FAQ ================= */}
+      {faqs.length > 0 && (
+        <section className="max-w-3xl mx-auto px-5 sm:px-8 py-20">
+          <div className="text-center mb-10">
+            <div className="ornament mb-4">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brassDark">Common Questions</span>
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl text-abyss">Frequently Asked Questions</h2>
+          </div>
+          <FaqAccordion faqs={faqs} />
+          <div className="text-center mt-10">
+            <Link to="/contact#faq" className="text-sm font-semibold text-abyss hairline-strong px-6 py-3 rounded-full inline-flex items-center gap-2 hover:bg-sand/60">
+              View All FAQs <Icon name="arrowRight" className="w-4 h-4" />
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* ================= BOOKING PROCESS ================= */}
       <section className="bg-sand/50 py-24">

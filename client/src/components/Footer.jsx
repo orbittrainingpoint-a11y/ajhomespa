@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Icon } from './Icon.jsx';
 import { useLinks } from './LinksContext.jsx';
+import { trackEvent } from '../lib/analytics.js';
 
 export function Footer() {
   const links = useLinks();
@@ -19,8 +20,10 @@ export function Footer() {
           <ul className="space-y-2 text-sm text-ivory/70">
             <li><Link to="/about" className="hover:text-brassLight">About Us</Link></li>
             <li><Link to="/services" className="hover:text-brassLight">Services</Link></li>
+            <li><Link to="/areas" className="hover:text-brassLight">Areas We Cover</Link></li>
             <li><Link to="/rate-list" className="hover:text-brassLight">Rate List</Link></li>
             <li><Link to="/blog" className="hover:text-brassLight">Blog</Link></li>
+            <li><Link to="/case-studies" className="hover:text-brassLight">Case Studies</Link></li>
             <li><Link to="/contact#faq" className="hover:text-brassLight">FAQs</Link></li>
           </ul>
         </div>
@@ -28,7 +31,16 @@ export function Footer() {
         <div>
           <p className="text-sm font-semibold text-brassLight mb-4 tracking-wide uppercase">Contact</p>
           <ul className="space-y-3 text-sm text-ivory/70">
-            <li className="flex items-center gap-2"><Icon name="phone" className="w-4 h-4 text-brass" /> {links.phone}</li>
+            <li className="flex items-center gap-2">
+              <Icon name="phone" className="w-4 h-4 text-brass" />
+              <a
+                href={`tel:${links.phone.replace(/\s/g, '')}`}
+                onClick={() => trackEvent('phone_click', { source: 'footer' })}
+                className="hover:text-brassLight"
+              >
+                {links.phone}
+              </a>
+            </li>
             <li className="flex items-center gap-2"><Icon name="mapPin" className="w-4 h-4 text-brass" /> {links.address}</li>
             <li>{links.email}</li>
           </ul>

@@ -3,6 +3,7 @@ import { api } from '../lib/api.js';
 import { Icon } from '../components/Icon.jsx';
 import { FaqAccordion } from '../components/FaqAccordion.jsx';
 import { useLinks } from '../components/LinksContext.jsx';
+import { trackEvent } from '../lib/analytics.js';
 import { Seo } from '../components/Seo.jsx';
 import { breadcrumbSchema, faqSchema } from '../lib/schema.js';
 
@@ -89,7 +90,16 @@ export default function Contact() {
           <div className="lg:col-span-5 space-y-5">
             <div className="hairline rounded-2xl p-6 bg-white flex items-center gap-4 shadow-sm">
               <div className="w-11 h-11 rounded-full bg-sand flex items-center justify-center text-brassDark shrink-0"><Icon name="phone" className="w-5 h-5" /></div>
-              <div><p className="text-sm font-semibold text-ink">Call or WhatsApp</p><p className="text-sm text-stone">{links.phone}</p></div>
+              <div>
+                <p className="text-sm font-semibold text-ink">Call or WhatsApp</p>
+                <a
+                  href={`tel:${links.phone.replace(/\s/g, '')}`}
+                  onClick={() => trackEvent('phone_click', { source: 'contact_page' })}
+                  className="text-sm text-stone hover:text-brassDark"
+                >
+                  {links.phone}
+                </a>
+              </div>
             </div>
             <div className="hairline rounded-2xl p-6 bg-white flex items-center gap-4 shadow-sm">
               <div className="w-11 h-11 rounded-full bg-sand flex items-center justify-center text-brassDark shrink-0"><Icon name="mapPin" className="w-5 h-5" /></div>

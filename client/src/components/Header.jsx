@@ -3,11 +3,13 @@ import { Link, NavLink } from 'react-router-dom';
 import { Icon } from './Icon.jsx';
 import { useBooking } from './BookingContext.jsx';
 import { useLinks } from './LinksContext.jsx';
+import { trackEvent } from '../lib/analytics.js';
 
 const LINKS = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About Us' },
   { to: '/services', label: 'Services' },
+  { to: '/areas', label: 'Areas' },
   { to: '/rate-list', label: 'Rate List' },
   { to: '/blog', label: 'Blog' },
   { to: '/contact', label: 'Contact' },
@@ -40,7 +42,11 @@ export function Header() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-4">
-          <a href={`tel:${links.phone.replace(/\s/g, '')}`} className="flex items-center gap-2 text-sm font-medium text-ink">
+          <a
+            href={`tel:${links.phone.replace(/\s/g, '')}`}
+            onClick={() => trackEvent('phone_click', { source: 'header' })}
+            className="flex items-center gap-2 text-sm font-medium text-ink"
+          >
             <Icon name="phone" className="w-4 h-4 text-brassDark" /> {links.phone}
           </a>
           <button onClick={() => openBooking({})} className="brass-btn px-5 py-2.5 rounded-full text-sm font-semibold">

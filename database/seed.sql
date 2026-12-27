@@ -235,6 +235,27 @@ END IF;
 END $seed$;
 
 -- -------------------------------------------------------------------------
+-- FAQS — additional questions (added separately so re-running seed.sql
+-- never duplicates a question an admin may have already edited)
+-- -------------------------------------------------------------------------
+INSERT INTO faqs (question, answer, sort_order) VALUES
+('Can I book a massage as a gift for someone else?',
+ 'Yes. Tell our concierge who the session is for and where it should take place, and we''ll coordinate timing directly with the recipient — you can pay in advance so they only need to confirm the time.', 17),
+('What should I wear during the massage?',
+ 'Most clients undress to their comfort level and are kept modestly draped with a towel throughout, in the same way as a spa. Some treatments, like Thai massage, are performed fully clothed on a floor mat instead.', 18),
+('Are there health conditions where I should avoid a massage, or check with a doctor first?',
+ 'Massage is generally safe, but we recommend checking with a doctor first if you have a fever, a recent injury or surgery, a blood clotting condition, or are in the early stages of pregnancy. Let our concierge know of any condition when booking so the therapist can adapt the session.', 19),
+('How do I confirm the therapist arriving is actually the one assigned to my booking?',
+ 'Our concierge sends you the therapist''s name and photo on WhatsApp once your booking is confirmed. Your therapist carries matching identification on arrival — if anything looks inconsistent, message us before the session begins.', 20),
+('Do you cover areas outside the ones listed on your website?',
+ 'Our standard coverage is the Dubai areas listed on our site, but message our concierge with your location — we often extend coverage on request, with an adjusted arrival-time estimate.', 21),
+('Can I set up a recurring weekly or biweekly massage schedule?',
+ 'Yes. Many clients keep a standing slot — the same day, time, and often the same therapist — rather than booking one-off sessions. Just ask our concierge to set up a recurring arrangement.', 22),
+('Is my booking confirmed before I pay anything?',
+ 'Yes. Our concierge confirms your treatment, price, and arrival window on WhatsApp first. Payment is only collected after the session, by cash or card/payment link.', 23)
+ON CONFLICT (question) DO NOTHING;
+
+-- -------------------------------------------------------------------------
 -- CMS — editable copy for Home / About / Contact
 -- -------------------------------------------------------------------------
 DO $seed$ BEGIN
@@ -1465,3 +1486,382 @@ INSERT INTO blog_posts (slug, title, excerpt, content, cover_image_url, publishe
  '2026-12-05T15:00:00.000Z');
 END IF;
 END $seed$;
+
+-- -------------------------------------------------------------------------
+-- BLOG POSTS — additional posts filling gaps not covered by the existing
+-- library (added with ON CONFLICT so re-running seed.sql never duplicates)
+-- -------------------------------------------------------------------------
+INSERT INTO blog_posts (slug, title, excerpt, content, cover_image_url, published_at) VALUES
+
+('late-night-and-24-7-massage-booking-dubai',
+ 'Why Late-Night Massage Bookings Are Becoming Normal in Dubai',
+ 'From post-flight arrivals to post-shift wind-downs, more Dubai residents are booking massage sessions well after regular spa hours close. Here is why, and how a true 24/7 booking actually works.',
+ $md$<p>A fixed-location spa in Dubai typically closes somewhere between 9pm and 11pm, which leaves a large share of the day effectively off-limits for anyone whose schedule runs later than that — shift workers, people landing on a red-eye flight, or simply someone who only decompresses after midnight. A home massage service that genuinely operates 24/7 removes that constraint entirely, and the booking pattern we see reflects it: a meaningful share of our bookings land between 10pm and 3am, not as an edge case but as a normal part of how the service gets used.</p>
+
+<h2 id="who-actually-books-late-at-night">Who Actually Books Late at Night</h2>
+
+<p>Three groups make up most of our late-night bookings. The first is long-haul travellers landing at DXB after midnight, who would rather book a <a href="/services/deep-tissue-massage">deep tissue massage</a> straight off the flight than wait until the next afternoon to start recovering — we cover this pattern in more detail in our <a href="/case-studies/jet-lag-recovery-after-long-haul-flight">jet lag recovery case study</a>. The second is shift workers in hospitality, healthcare, and aviation, whose "evening" genuinely starts at 1am rather than 7pm. The third is simply anyone whose day only quiets down late — a parent after the children are finally asleep, or someone working a global time zone whose last call ends at 11pm.</p>
+
+<h2 id="what-a-real-24-7-booking-actually-means">What a Real 24/7 Booking Actually Means</h2>
+
+<p>A genuine 24/7 service means the same confirmation speed, the same therapist standards, and the same pricing at 2am as at 2pm — not a late-night surcharge or a reduced menu of treatments. Our concierge team confirms late-night bookings on WhatsApp the same way as any daytime request, and therapists are rostered specifically to cover overnight demand rather than being asked to extend a daytime shift. The arrival window across most of our <a href="/areas">Dubai coverage areas</a> stays the same at night as during the day, though a few buildings reduce staffed lift access after 10pm, which our therapists already know to plan around.</p>
+
+<h2 id="does-quality-change-at-night">Does Quality Change at Night?</h2>
+
+<p>No — and this is worth stating plainly, because it's a reasonable thing to wonder. The therapist roster, equipment, and treatment standard are identical regardless of the hour. What does change is which treatments tend to get requested: late-night bookings lean toward <a href="/services/relaxation-massage">relaxation</a> and <a href="/services/swedish-massage">Swedish massage</a> more than our daytime average, simply because most late-night clients are trying to wind down toward sleep rather than address an acute issue.</p>
+
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+
+<h3>Is there a late-night surcharge?</h3>
+<p>No. Pricing is the same at any hour — see our <a href="/rate-list">full rate list</a> for transparent, hour-independent pricing.</p>
+
+<h3>How late can I realistically book?</h3>
+<p>There's no cutoff. Message our concierge on WhatsApp whatever the hour, and we'll confirm availability and arrival time the same way as a daytime request.</p>
+
+<h3>Do late-night bookings take longer to confirm?</h3>
+<p>No — confirmation speed doesn't change with the hour, since our concierge team is staffed around the clock specifically for this.</p>
+
+<p>If your schedule genuinely doesn't fit inside normal spa hours, <a href="/contact">message our concierge</a> any time, day or night, and we'll confirm a treatment and arrival window that actually matches when you're free.</p>$md$,
+ '/images/services/relaxation-massage.webp',
+ '2026-12-10T12:00:00.000Z'),
+
+('home-massage-vs-spa-visit-real-cost-dubai',
+ 'Home Massage vs. Spa Visit: What Actually Costs More in Dubai',
+ 'A spa''s listed price rarely tells the whole story once travel time, parking, and tipping are added in. Here is an honest breakdown of what a home massage and a spa visit each actually cost in Dubai.',
+ $md$<p>Comparing a home massage price to a spa's listed menu price looks, at first glance, like comparing two similar numbers. In practice, a spa visit carries several costs that never appear on the price list itself, while a home massage bundles almost everything into the one figure you're quoted. This isn't an argument that one is objectively cheaper for everyone — it's a breakdown of where the real costs actually sit, so the comparison is an honest one rather than a marketing one.</p>
+
+<h2 id="what-a-spas-price-list-leaves-out">What a Spa's Price List Leaves Out</h2>
+
+<p>A spa's listed treatment price typically covers the treatment and nothing else. On top of it, most visits add: transport there and back (a taxi or ride-share both ways, or fuel and parking if driving), the time cost of travelling to and from the spa plus any wait past your appointment slot, and a tip for the therapist that's separate from the bill. None of these show up on the price list, but all of them are real costs of the visit.</p>
+
+<h2 id="what-a-home-massage-price-already-includes">What a Home Massage Price Already Includes</h2>
+
+<p>A home massage quote already includes the therapist's travel to you, the full equipment setup (portable table, linens, oils), and the treatment itself — there's no separate transport cost, no parking, and no travel time on your side at all. Tipping remains optional rather than expected, as covered in our <a href="/contact">FAQs</a>. See our <a href="/rate-list">full rate list</a> for exactly what's included at each price point.</p>
+
+<h2 id="where-the-comparison-actually-lands">Where the Comparison Actually Lands</h2>
+
+<p>For a single person booking a single treatment with no travel friction (say, living a five-minute walk from a spa they already visit for other reasons), the two options land close to each other once a tip is factored into the spa's total. For most other situations — a couple booking together, anyone living more than a short trip from a spa, hotel guests, or late-night timing where few spas are even open — a home massage removes enough hidden cost and friction that it ends up ahead, not just more convenient.</p>
+
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+
+<h3>Is a couple's massage at home cheaper than two spa bookings?</h3>
+<p>It removes the duplicated travel cost and time for two people rather than one, which is where a lot of the spa-side cost actually sits — see our <a href="/services/couple-massage">couple massage</a> page for current pricing.</p>
+
+<h3>Does a home massage charge extra for travel to my area?</h3>
+<p>No — our pricing is the same across every <a href="/areas">Dubai area we cover</a>, with no separate travel or call-out fee added on top.</p>
+
+<h3>Is tipping expected either way?</h3>
+<p>No, in both cases. It's appreciated but never required, whether at a spa or at home.</p>
+
+<p>If you want a direct, no-obligation price comparison for a specific treatment, <a href="/contact">message our concierge</a> with what you're considering and we'll give you a transparent number to compare against.</p>$md$,
+ '/images/services/full-body-massage.jpg',
+ '2026-12-15T12:00:00.000Z'),
+
+('in-room-hotel-massage-dubai-guide',
+ 'In-Room Hotel Massage in Dubai: How It Actually Works',
+ 'Booking a massage during a hotel stay in Dubai doesn''t have to mean the resort spa''s own price list and opening hours. Here is what to expect from an independent in-room massage service.',
+ $md$<p>Most Dubai hotels run their own in-house spa, but booking through it usually means working around its opening hours, its own price list, and whatever appointment slots happen to be free that day. An independent in-room massage service works differently — you book directly with us, a therapist comes to your room at the time you actually want, and the hotel's own spa schedule never enters the picture.</p>
+
+<h2 id="how-booking-actually-works">How Booking Actually Works</h2>
+
+<p>You message our concierge with your hotel name, room number, and preferred time — there's no need to go through hotel reception or the spa desk first. We confirm the treatment, price, and arrival window on WhatsApp, and your therapist comes directly to your room carrying everything needed: portable table, linens, and oils, the same setup as a home booking. Most hotels are used to outside wellness providers visiting guests, and our therapists are experienced at the concierge and bell-desk process at Dubai's major hotel chains.</p>
+
+<h2 id="what-this-solves-for-guests">What This Solves for Guests</h2>
+
+<p>Three things come up most often from hotel guests: wanting a treatment outside the hotel spa's operating hours (particularly after a late flight or a long day of meetings), wanting two people treated together in one room rather than booking two separate spa slots, and simply preferring not to leave the room at all during a short stay. Our <a href="/case-studies/in-room-massage-for-resort-guests-palm-jumeirah">Palm Jumeirah case study</a> covers a specific example of the last scenario — a couple who completed a full treatment without ever visiting the resort's own spa.</p>
+
+<h2 id="what-to-have-ready">What to Have Ready Before Your Therapist Arrives</h2>
+
+<p>A hotel room rarely needs any preparation beyond clearing a roughly 2m by 1.5m floor space for the table — our guide on <a href="/blog/preparing-your-room-for-home-massage">preparing a room for an at-home massage</a> applies the same way in a hotel suite. Let your concierge know your room number and any access notes (a specific lift bank, a suite number that differs from your room key) when you book.</p>
+
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+
+<h3>Do I need the hotel's permission to book an outside therapist?</h3>
+<p>Generally no — most Dubai hotels are accustomed to independent wellness providers visiting guests. Our therapists are experienced with the concierge and security process at major hotel chains.</p>
+
+<h3>Can I book for a late check-out or right before my flight?</h3>
+<p>Yes, timing around your actual schedule — including right up to checkout — is one of the most common hotel-guest requests we get.</p>
+
+<h3>Is pricing different for hotel bookings versus home bookings?</h3>
+<p>No, pricing is identical — see our <a href="/rate-list">full rate list</a> for current treatment prices.</p>
+
+<p>If you're staying at a Dubai hotel and want an in-room session, <a href="/contact">message our concierge</a> with your hotel and room details and we'll confirm a time that fits your stay.</p>$md$,
+ '/images/services/four-hands-massage.webp',
+ '2026-12-20T12:00:00.000Z')
+
+ON CONFLICT (slug) DO NOTHING;
+
+-- -------------------------------------------------------------------------
+-- LOCATION PAGES — one per Dubai area, each with genuinely unique content
+-- -------------------------------------------------------------------------
+INSERT INTO location_pages
+  (slug, area_name, eta_text, hero_tagline, intro, landmarks, local_life, access_notes, popular_service_slugs, meta_title, meta_description, sort_order) VALUES
+
+($t$downtown-dubai$t$, $t$Downtown Dubai$t$, $t$20–25 Minutes$t$,
+ $t$Massage At Home, Minutes From Burj Khalifa$t$,
+ $t$Downtown Dubai is where the city's skyline concentrates into a single few square kilometres — the Burj Khalifa, Dubai Mall, and the Opera District all within walking distance of towers like Burj Vista, South Ridge, and The Address Residences. We dispatch therapists into Downtown around the clock, timed for both residents coming off a long day and guests staying at the district's hotels.$t$,
+ $t$Coverage spans every residential and hotel tower around Sheikh Mohammed bin Rashid Boulevard, the Opera District, Business Central Towers, and the hotels fronting the Dubai Fountain — including Address Downtown, Vida Downtown, and Palace Downtown. If your building sits within sight of the Burj Khalifa, it's inside our fastest dispatch radius.$t$,
+ $t$Downtown mixes two very different kinds of client: long-term residents in the Boulevard towers who book a weekly deep tissue session to offset a desk-bound job, and short-stay hotel guests who want an in-room massage after a day of sightseeing or back-to-back meetings. Evenings around the fountain shows are our busiest booking window.$t$,
+ $t$Most Downtown towers run a staffed lobby with visitor registration — our therapist calls ahead so your name is on the list before arrival, and carries ID matching the booking. Hotel bookings go through the concierge or bell desk; we've been cleared into Downtown's major hotels enough times that the process is quick.$t$,
+ ARRAY['deep-tissue-massage','full-body-massage','couple-massage'],
+ $t$Home Massage in Downtown Dubai | 20–25 Min Arrival | AJ Home Spa$t$,
+ $t$In-home and in-hotel massage near Burj Khalifa, Dubai Mall & the Opera District. DHA-trained therapists, 24/7, 20–25 minute arrival across Downtown Dubai.$t$, 1),
+
+($t$dubai-marina$t$, $t$Dubai Marina$t$, $t$20–25 Minutes$t$,
+ $t$Home & Hotel Massage Across Every Marina Tower$t$,
+ $t$Dubai Marina's cluster of towers along the waterfront — Cayan, Princess Tower, Marina Gate, Damac Heights — holds one of the city's densest concentrations of apartments, short-stay holiday homes, and waterfront hotels. We keep a therapist team based close to the Marina specifically because of how much of our booking volume comes from here.$t$,
+ $t$We reach every tower along Marina Walk and the promenade, both sides of the canal, and the cluster running toward JBR and Dubai Harbour. Holiday-home apartments booked through platforms like Airbnb are common here, and we serve them the same way as long-term residents.$t$,
+ $t$A lot of Marina bookings come from people living a genuinely active lifestyle — morning runs or cycling along the promenade, long hours at offices in nearby JLT or Media City, and weekend socialising along the Walk. Deep tissue and sports-style sessions are frequent requests for that reason, alongside couples booking a joint session before a dinner out.$t$,
+ $t$Marina towers vary — some have a single lobby desk, others run separate visitor lifts. Our therapist confirms the building and unit number with you beforehand and allows a few extra minutes for security check-in on arrival, particularly after 10pm when some towers reduce staffed lift access.$t$,
+ ARRAY['deep-tissue-massage','sports-massage','couple-massage'],
+ $t$Home Massage in Dubai Marina | 20–25 Min Arrival | AJ Home Spa$t$,
+ $t$Massage at home or in your Marina tower — holiday homes included. DHA-trained therapists, 24/7, 20–25 minute arrival across Dubai Marina.$t$, 2),
+
+($t$palm-jumeirah$t$, $t$Palm Jumeirah$t$, $t$25–30 Minutes$t$,
+ $t$Villa & Resort Massage on the Palm$t$,
+ $t$Palm Jumeirah's villas along the fronds and the apartment towers on the trunk (Shoreline, Oceana, Tiara) sit a little further from central Dubai, which is why we build 25 to 30 minutes into every arrival estimate here rather than quoting a Marina-style window and running late.$t$,
+ $t$Coverage runs the length of the trunk and fronds, plus the hotel strip at the crescent — including Atlantis and the resorts along the outer breakwater — and apartment clusters near Nakheel Mall and The Pointe.$t$,
+ $t$Palm bookings split fairly evenly between long-term villa residents booking a couple's or four-hands session at home, and resort guests wanting an in-room treatment without leaving their suite. It's the one area where four-hands massage is requested disproportionately often — it suits the space and the occasion.$t$,
+ $t$Villa communities on the fronds run a single gated entry with security logging every visitor — we send your therapist's name ahead so the gate has it ready. Resort and hotel bookings go through the usual concierge process; apartment towers on the trunk have standard lobby check-in.$t$,
+ ARRAY['four-hands-massage','couple-massage','hot-oil-massage'],
+ $t$Home & Hotel Massage on Palm Jumeirah | AJ Home Spa$t$,
+ $t$Villa, apartment and in-resort massage across Palm Jumeirah's fronds, trunk and hotel strip. DHA-trained therapists, 24/7, 25–30 minute arrival.$t$, 3),
+
+($t$al-barsha$t$, $t$Al Barsha$t$, $t$20–25 Minutes$t$,
+ $t$Home Massage Near Mall of the Emirates$t$,
+ $t$Al Barsha's mix of villa communities (Al Barsha 1, 2 and 3) and the hotel and serviced-apartment strip along Sheikh Zayed Road near Mall of the Emirates makes it one of our steadiest, most varied coverage areas.$t$,
+ $t$We reach villas throughout Al Barsha 1 through 3, the hotel cluster around Mall of the Emirates and Ski Dubai, and serviced apartments along Al Barsha's stretch of Sheikh Zayed Road, close to both Mall of the Emirates and Sharaf DG metro stations.$t$,
+ $t$Al Barsha has a high share of long-term family residents alongside hotel guests, so bookings range from a parent's evening relaxation session to a short-stay guest wanting a treatment between a shopping trip and a flight. It's one of our more price-conscious, value-focused areas by client feedback.$t$,
+ $t$Villas in Al Barsha typically have direct street access with no gate registration required, which usually makes this one of our faster setups once the therapist arrives. Hotel and serviced-apartment bookings follow the standard concierge check-in.$t$,
+ ARRAY['relaxation-massage','deep-tissue-massage','full-body-massage'],
+ $t$Home Massage in Al Barsha | Near Mall of the Emirates | AJ Home Spa$t$,
+ $t$Massage at home, villa or hotel in Al Barsha 1, 2 & 3, near Mall of the Emirates. DHA-trained therapists, 24/7, 20–25 minute arrival.$t$, 4),
+
+($t$jvc$t$, $t$JVC$t$, $t$25–30 Minutes$t$,
+ $t$Home Massage Across Jumeirah Village Circle's Districts$t$,
+ $t$JVC's layout — numbered districts built around a central circle, rather than conventional street addresses — means knowing building names matters more here than almost anywhere else we cover. Our therapists are used to navigating it, and we always confirm the district number and building name before dispatch.$t$,
+ $t$Coverage spans JVC's full ring of districts, from the apartment clusters closest to Al Khail Road through to the townhouse rows further toward Circle Mall and the community's central park areas.$t$,
+ $t$JVC has grown into one of Dubai's largest concentrations of young families and remote workers, drawn by relatively larger apartments and townhouses at accessible prices. A lot of our JVC bookings are evening relaxation sessions timed around a baby's nap schedule, or a desk-bound remote worker's midweek reset.$t$,
+ $t$Because JVC is still growing, some buildings are easier to find by name than by street number on a map app — we ask for the building name, district number, and any landmark (such as a specific supermarket or nursery) to keep the arrival window accurate.$t$,
+ ARRAY['relaxation-massage','full-body-massage','swedish-massage'],
+ $t$Home Massage in JVC (Jumeirah Village Circle) | AJ Home Spa$t$,
+ $t$Massage at home across every JVC district — apartments and townhouses. DHA-trained therapists, 24/7, 25–30 minute arrival in Jumeirah Village Circle.$t$, 5),
+
+($t$business-bay$t$, $t$Business Bay$t$, $t$20–25 Minutes$t$,
+ $t$Massage After Hours Along the Dubai Water Canal$t$,
+ $t$Business Bay's towers along the Dubai Water Canal mix corporate offices with high-rise residential buildings — Executive Towers, Churchill Towers, and the Bay Avenue cluster — making it one of our most frequent after-work booking areas.$t$,
+ $t$We cover the full canal-front stretch from the Business Bay Bridge through to the towers near Bay Avenue and the Marasi waterfront promenade, including the residential clusters set back from the water.$t$,
+ $t$Business Bay clients are overwhelmingly working professionals booking a session after a long day in the office — deep tissue for desk-related neck and shoulder tension is the single most requested treatment here, often booked for a consistent evening slot once or twice a week.$t$,
+ $t$Most Business Bay towers combine office and residential floors in the same building, so our therapist confirms which lobby and lift bank to use — residential towers typically require a quick name check at the front desk.$t$,
+ ARRAY['deep-tissue-massage','sports-massage','relaxation-massage'],
+ $t$Home Massage in Business Bay Dubai | AJ Home Spa$t$,
+ $t$After-work massage at home in Business Bay's canal-front towers. DHA-trained therapists, 24/7, 20–25 minute arrival.$t$, 6),
+
+($t$jlt$t$, $t$JLT$t$, $t$20–25 Minutes$t$,
+ $t$Massage Around the Lakes in Jumeirah Lake Towers$t$,
+ $t$JLT's roughly 80 towers, arranged around a series of artificial lakes next to the DMCC free zone, hold a dense mix of offices and apartments — many of our JLT clients work in the free zone by day and live in the same cluster.$t$,
+ $t$Coverage spans all of JLT's lake clusters, from the towers closest to Sheikh Zayed Road through to those backing onto JLT Park and the lakeside walking paths, with Metro access at the JLT and DMCC stations.$t$,
+ $t$A lot of JLT bookings come from free-zone employees who finish work and book a session in the same tower they work in, or in a nearby residential cluster — which makes deep tissue and sports massage frequent requests here too, similar to Business Bay.$t$,
+ $t$JLT towers are grouped into lettered clusters, so we confirm the cluster letter and tower name, not just "JLT", before dispatch — most towers have standard lobby check-in.$t$,
+ ARRAY['deep-tissue-massage','swedish-massage','sports-massage'],
+ $t$Home Massage in JLT (Jumeirah Lake Towers) | AJ Home Spa$t$,
+ $t$Massage at home across JLT's lake clusters, near DMCC. DHA-trained therapists, 24/7, 20–25 minute arrival.$t$, 7),
+
+($t$silicon-oasis$t$, $t$Silicon Oasis$t$, $t$25–35 Minutes$t$,
+ $t$Family Home Massage in Dubai Silicon Oasis$t$,
+ $t$Dubai Silicon Oasis sits further out from the central business districts, built around a tech and business park with a genuinely residential, family-oriented feel — villas and mid-rise apartment clusters rather than high-rise towers.$t$,
+ $t$We cover the villa communities and apartment clusters throughout Silicon Oasis, including areas near Zayed University's Dubai campus and the district's central park and retail strip.$t$,
+ $t$Silicon Oasis clients are predominantly families, and bookings lean toward evening and weekend relaxation sessions for one or both parents — it's quieter and less time-pressured than our central-Dubai bookings, and clients here tend to book further in advance rather than same-day.$t$,
+ $t$Villas generally have direct access with no gate check; apartment clusters have standard lobby entry. Because Silicon Oasis is further from our central dispatch points, we ask for a little more notice where possible, though same-day booking is still available.$t$,
+ ARRAY['relaxation-massage','full-body-massage','foot-massage'],
+ $t$Home Massage in Dubai Silicon Oasis | AJ Home Spa$t$,
+ $t$Family-friendly massage at home across Dubai Silicon Oasis villas and apartments. DHA-trained therapists, 24/7, 25–35 minute arrival.$t$, 8),
+
+($t$karama$t$, $t$Karama$t$, $t$25–30 Minutes$t$,
+ $t$Affordable Home Massage in Karama$t$,
+ $t$Karama is one of Dubai's older, more established residential neighbourhoods — dense apartment blocks close to the city centre, popular with long-term residents who value straightforward, fairly priced service over anything else.$t$,
+ $t$Coverage spans Karama's full residential grid around Karama Market and Karama Park, through to the blocks closer to Zabeel and Al Hudaiba.$t$,
+ $t$Karama clients book us consistently rather than occasionally — many are repeat clients who've used the same service for months, and value pricing is a bigger factor here than in most other areas we cover. Foot massage and relaxation massage are requested more often here than our citywide average.$t$,
+ $t$Karama's older apartment blocks mostly have simple entry with a building caretaker rather than a formal lobby desk, and street parking is tighter in places — our therapist allows a few extra minutes for parking where needed.$t$,
+ ARRAY['foot-massage','relaxation-massage','full-body-massage'],
+ $t$Home Massage in Karama Dubai | AJ Home Spa$t$,
+ $t$Affordable, transparent-priced massage at home in Karama. DHA-trained therapists, 24/7, 25–30 minute arrival.$t$, 9),
+
+($t$deira$t$, $t$Deira$t$, $t$25–35 Minutes$t$,
+ $t$Home & Hotel Massage in Old Dubai's Deira$t$,
+ $t$Deira is the oldest part of modern Dubai — the Gold Souk, Spice Souk, and the Creek itself all sit here, alongside a dense mix of long-established residential buildings and budget-to-mid-range hotels that see a steady stream of business and leisure travellers.$t$,
+ $t$We cover Deira's residential blocks around Al Rigga, Naif, and Abu Hail, plus hotels near the Creek, the Gold Souk, and Deira City Centre.$t$,
+ $t$Deira has one of our longest-tenured client bases — many residents have lived in the same building for years and book relaxation or hot oil massage as part of a regular routine, while hotel guests tend to book a single session during a short stay focused on the souks and the Creek.$t$,
+ $t$Deira's older buildings mostly use a caretaker-style entry rather than a staffed lobby, and traffic around the souks can add a few minutes during the day — our arrival estimate already accounts for that congestion.$t$,
+ ARRAY['foot-massage','relaxation-massage','hot-oil-massage'],
+ $t$Home Massage in Deira, Dubai | AJ Home Spa$t$,
+ $t$Massage at home or hotel in Deira, near the Gold Souk & the Creek. DHA-trained therapists, 24/7, 25–35 minute arrival.$t$, 10),
+
+($t$satwa$t$, $t$Satwa$t$, $t$20–30 Minutes$t$,
+ $t$Home Massage in Al Satwa, Central Dubai$t$,
+ $t$Al Satwa sits centrally between Jumeirah and Sheikh Zayed Road — a low-rise, mixed residential and commercial neighbourhood of older villas and small apartment buildings, popular with long-term residents who like being close to everything without the high-rise density of Downtown or the Marina.$t$,
+ $t$Coverage spans Satwa's residential streets around Al Satwa Road, Plant Street, and the blocks bordering Jumeirah and Al Wasl.$t$,
+ $t$Satwa's low-rise character means a different kind of booking than our tower-heavy areas — more villas and converted multi-unit houses, often with easier street-level access, and a good mix of long-term residents booking relaxation and full body sessions.$t$,
+ $t$Most Satwa buildings have direct street access with no lobby check-in required, and parking is generally straightforward on the wider residential streets — one of our more straightforward setups overall.$t$,
+ ARRAY['relaxation-massage','full-body-massage','foot-massage'],
+ $t$Home Massage in Al Satwa, Dubai | AJ Home Spa$t$,
+ $t$Massage at home in Al Satwa's villas and apartments, central Dubai. DHA-trained therapists, 24/7, 20–30 minute arrival.$t$, 11),
+
+($t$damac-hills-2$t$, $t$Damac Hills 2$t$, $t$30–35 Minutes$t$,
+ $t$Villa Massage in Damac Hills 2 (Akoya Oxygen)$t$,
+ $t$Damac Hills 2 — known to many residents by its original name, Akoya Oxygen — is one of the furthest communities we cover, a gated suburban villa development built around a golf course and green spaces well outside Dubai's central business districts.$t$,
+ $t$Coverage spans the villa clusters throughout Damac Hills 2, accessed through the community's main gated entrances.$t$,
+ $t$Bookings here are almost entirely villa families, and weekends are by far our busiest window — a couple's massage or two simultaneous sessions for both parents while children are home is the most typical Damac Hills 2 booking, often planned a day or more in advance rather than same-day.$t$,
+ $t$Entry is through a single gated checkpoint that logs every visitor — we confirm your name and villa number with the gate in advance through our concierge process, and allow for the longer approach road inside the community itself.$t$,
+ ARRAY['couple-massage','full-body-massage','swedish-massage'],
+ $t$Villa Massage in Damac Hills 2 (Akoya Oxygen) | AJ Home Spa$t$,
+ $t$Home massage for villa families in Damac Hills 2 / Akoya Oxygen. DHA-trained therapists, 24/7, 30–35 minute arrival.$t$, 12)
+
+ON CONFLICT (slug) DO NOTHING;
+
+-- -------------------------------------------------------------------------
+-- LOCATION FAQS — 5 per area, joined onto location_pages by slug so this
+-- block stays safe to re-run even after an admin edits content in place
+-- -------------------------------------------------------------------------
+WITH loc AS (SELECT id, slug FROM location_pages)
+INSERT INTO location_faqs (location_id, question, answer, sort_order)
+SELECT loc.id, v.question, v.answer, v.sort_order
+FROM (VALUES
+  ($t$downtown-dubai$t$, $t$Do you cover hotels around the Dubai Fountain, like Address Downtown or Palace Downtown?$t$, $t$Yes — we're cleared into the concierge and bell-desk process at Downtown's major hotels, including those directly on the Boulevard and around the fountain. Just share your room number and hotel name when booking.$t$, 1),
+  ($t$downtown-dubai$t$, $t$My tower requires visitor registration downstairs — does that slow things down?$t$, $t$No. Our therapist calls or messages five to ten minutes before arrival so your concierge has the name ready, and carries ID matching what was confirmed to you — registration takes a minute or two, not longer.$t$, 2),
+  ($t$downtown-dubai$t$, $t$I want a couple's massage during the fountain show time — is that your busiest slot?$t$, $t$Evenings around the fountain shows are genuinely our highest-demand window in Downtown, so for a specific time on a weekend we'd recommend booking a few hours ahead rather than last-minute.$t$, 3),
+  ($t$downtown-dubai$t$, $t$Can a therapist set up in a one-bedroom apartment, or do I need more space?$t$, $t$A clear floor area of roughly 2m by 1.5m — bedroom or living room — is all that's needed for the portable table, which fits comfortably in a standard Downtown one-bedroom layout.$t$, 4),
+  ($t$downtown-dubai$t$, $t$How fast can someone reach me in Downtown at night?$t$, $t$20 to 25 minutes is typical for Downtown at any hour, since it sits inside our central dispatch radius alongside Business Bay and Al Satwa.$t$, 5),
+
+  ($t$dubai-marina$t$, $t$I'm staying in a Marina apartment booked through Airbnb, not renting long-term — can I still book?$t$, $t$Yes, holiday-home guests book with us constantly in the Marina. Just have the building name and unit number ready, same as any other booking.$t$, 1),
+  ($t$dubai-marina$t$, $t$Does my tower need advance notice for a visitor?$t$, $t$Some do, especially after 10pm when certain towers switch to a single staffed lift. We build a few extra minutes into the arrival window for that and confirm the building with you before dispatch.$t$, 2),
+  ($t$dubai-marina$t$, $t$I run the promenade most mornings — what should I book for recovery?$t$, $t$Deep tissue or sports massage are the two most requested by Marina clients with that kind of routine, targeting calves, hips and lower back specifically.$t$, 3),
+  ($t$dubai-marina$t$, $t$Can my partner and I book a joint session in the same apartment?$t$, $t$Yes — our couple massage sends two therapists with two portable tables, which fit side-by-side in most Marina one- and two-bedroom layouts.$t$, 4),
+  ($t$dubai-marina$t$, $t$Is there a premium for waterfront-facing units?$t$, $t$No. Pricing is the same across the Marina regardless of the view or floor.$t$, 5),
+
+  ($t$palm-jumeirah$t$, $t$My villa is on one of the fronds — how does gate security work?$t$, $t$The frond gates log every visitor by name. We confirm your frond and villa number in advance and send it to your therapist, so the gate can clear them without a call to you first.$t$, 1),
+  ($t$palm-jumeirah$t$, $t$Why is the Palm's arrival window longer than the Marina's?$t$, $t$It's genuinely further from our central dispatch points, and the Palm's road layout (trunk, then frond) adds a few minutes versus a straight tower drop-off — 25 to 30 minutes reflects that honestly rather than underpromising.$t$, 2),
+  ($t$palm-jumeirah$t$, $t$Do you do in-room massage at the hotels on the crescent?$t$, $t$Yes, including Atlantis and the resorts along the outer breakwater — book through us directly or via the hotel concierge, whichever is easier for you.$t$, 3),
+  ($t$palm-jumeirah$t$, $t$What's four-hands massage and why is it popular here?$t$, $t$Two therapists work in mirrored rhythm on one person — it suits a slower, occasion-led booking, which is common on the Palm for anniversaries or a resort stay.$t$, 4),
+  ($t$palm-jumeirah$t$, $t$Is there an extra charge for villas versus apartments?$t$, $t$No, pricing is the same; only the arrival window differs slightly depending on exactly where on the Palm you are.$t$, 5),
+
+  ($t$al-barsha$t$, $t$Do you cover all three Al Barsha sub-areas (1, 2 and 3)?$t$, $t$Yes, all of Al Barsha 1 through 3 falls inside our 20–25 minute standard arrival window.$t$, 1),
+  ($t$al-barsha$t$, $t$I'm staying at a hotel near Mall of the Emirates — can you do an in-room session before my flight?$t$, $t$Yes, this is a common request in Al Barsha given how close the hotel cluster sits to the airport route — just confirm your checkout time when booking so we can time it correctly.$t$, 2),
+  ($t$al-barsha$t$, $t$Is parking an issue for the therapist arriving at my villa?$t$, $t$Rarely — most Al Barsha villas have direct street access, which usually makes arrival and setup quicker here than in gated or tower communities.$t$, 3),
+  ($t$al-barsha$t$, $t$What's the most-booked treatment in Al Barsha?$t$, $t$Relaxation massage and deep tissue are roughly tied, reflecting the mix of residents winding down in the evening and others addressing specific tension.$t$, 4),
+  ($t$al-barsha$t$, $t$Do you serve hotel apartments as well as hotels?$t$, $t$Yes — serviced apartments along Al Barsha's Sheikh Zayed Road stretch are treated the same way as a hotel room booking.$t$, 5),
+
+  ($t$jvc$t$, $t$JVC's addressing is confusing — how do you find my building?$t$, $t$We ask for your district number, building name, and a nearby landmark when you book, and confirm it with your therapist directly rather than relying only on a map pin.$t$, 1),
+  ($t$jvc$t$, $t$Can you time a session around my baby's nap?$t$, $t$Yes — this is a common request in JVC specifically, and our 24/7 scheduling means an unusual time, like a 2pm nap window, is no different from booking any other hour.$t$, 2),
+  ($t$jvc$t$, $t$I work from home in JVC — can I book a midweek session?$t$, $t$Yes, weekday daytime bookings from remote workers are one of our steadiest patterns in JVC.$t$, 3),
+  ($t$jvc$t$, $t$Do you cover the townhouse rows as well as the apartment towers?$t$, $t$Yes, both are inside our JVC coverage with the same arrival window and pricing.$t$, 4),
+  ($t$jvc$t$, $t$Why is JVC's arrival window a bit longer than Downtown's?$t$, $t$JVC sits further from central Dubai and its internal road layout takes a few extra minutes to navigate — 25 to 30 minutes reflects that honestly.$t$, 5),
+
+  ($t$business-bay$t$, $t$Can I book a regular evening slot each week?$t$, $t$Yes — a recurring weekly or biweekly time is one of the most common arrangements we set up for Business Bay clients specifically.$t$, 1),
+  ($t$business-bay$t$, $t$My building has both offices and apartments — does that complicate check-in?$t$, $t$No, we confirm the correct lobby and lift bank with you ahead of time, so your therapist goes straight to the residential entrance rather than the commercial one.$t$, 2),
+  ($t$business-bay$t$, $t$What's the most popular treatment for desk-related tension?$t$, $t$Deep tissue massage, focused on the neck, shoulders and upper back, is by far the most requested session in Business Bay.$t$, 3),
+  ($t$business-bay$t$, $t$Do you cover towers set back from the canal, not just the waterfront ones?$t$, $t$Yes, the whole Business Bay cluster is covered, canal-front or not — the arrival window is the same.$t$, 4),
+  ($t$business-bay$t$, $t$Can I book straight after work with short notice?$t$, $t$Yes, same-day and short-notice evening bookings are the norm here — message us as early in the day as you can for the best chance at your preferred time.$t$, 5),
+
+  ($t$jlt$t$, $t$JLT has lettered clusters — do I need to specify mine?$t$, $t$Yes, please share your cluster letter and tower name when booking — it's the fastest way for your therapist to find you without delay.$t$, 1),
+  ($t$jlt$t$, $t$I work in a DMCC free zone tower — can I book a session there instead of at home?$t$, $t$Yes, we treat an office tower booking the same as a residential one, provided there's a private room or suitable space available.$t$, 2),
+  ($t$jlt$t$, $t$Is JLT's arrival time similar to Business Bay's?$t$, $t$Yes, both sit in our 20–25 minute standard window given their central location.$t$, 3),
+  ($t$jlt$t$, $t$Can I book near the lakeside walking paths after a run?$t$, $t$Yes — sports massage is a common post-run request from JLT residents who use the lake paths regularly.$t$, 4),
+  ($t$jlt$t$, $t$Do all JLT towers have standard lobby check-in?$t$, $t$The large majority do — your therapist confirms the specific tower's process with building security on arrival if it differs from the norm.$t$, 5),
+
+  ($t$silicon-oasis$t$, $t$Why is Silicon Oasis's arrival window longer than areas like Downtown?$t$, $t$It's genuinely further from our central dispatch points — 25 to 35 minutes reflects an honest estimate rather than an optimistic one we can't meet.$t$, 1),
+  ($t$silicon-oasis$t$, $t$Is this area good for a family booking two sessions at once?$t$, $t$Yes, booking for both parents at the same time is common here, and we can send two therapists for a simultaneous session on request.$t$, 2),
+  ($t$silicon-oasis$t$, $t$Do you need more advance notice for Silicon Oasis?$t$, $t$A little more notice helps us plan the dispatch, but same-day booking is still available if you message us as early as you can.$t$, 3),
+  ($t$silicon-oasis$t$, $t$What treatments are most popular with families here?$t$, $t$Relaxation and full body massage lead by a clear margin, reflecting the evening wind-down pattern most Silicon Oasis clients book for.$t$, 4),
+  ($t$silicon-oasis$t$, $t$Do you cover villas as well as the apartment clusters?$t$, $t$Yes, both are covered under the same arrival window and pricing.$t$, 5),
+
+  ($t$karama$t$, $t$Is pricing in Karama different from other areas?$t$, $t$No — pricing is the same across all the Dubai areas we cover; there's no area-based surcharge.$t$, 1),
+  ($t$karama$t$, $t$My building doesn't have a formal lobby — is that a problem?$t$, $t$Not at all. Most Karama buildings have a caretaker rather than a staffed lobby, and our therapists are used to that setup.$t$, 2),
+  ($t$karama$t$, $t$Is parking difficult for the therapist near Karama Market?$t$, $t$It can be tighter in that specific stretch, so we build a few extra minutes into the arrival estimate to account for it.$t$, 3),
+  ($t$karama$t$, $t$What's most commonly booked in Karama?$t$, $t$Foot massage and relaxation massage are requested more often here than in most other areas we serve.$t$, 4),
+  ($t$karama$t$, $t$Can I set up a regular monthly or biweekly booking?$t$, $t$Yes, and a meaningful share of our Karama clients do exactly that rather than booking one-off sessions.$t$, 5),
+
+  ($t$deira$t$, $t$Does traffic around the souks delay arrival?$t$, $t$It can during the day, which is why Deira's arrival estimate (25–35 minutes) already builds in extra time for that congestion rather than assuming clear roads.$t$, 1),
+  ($t$deira$t$, $t$I'm a hotel guest near the Creek — can I book a single session during my stay?$t$, $t$Yes, this is one of our most common Deira bookings — just share your hotel name and room number.$t$, 2),
+  ($t$deira$t$, $t$Do long-term Deira residents book differently from newer clients?$t$, $t$Many do book on a regular routine — weekly or monthly — which we're happy to set up as a standing arrangement.$t$, 3),
+  ($t$deira$t$, $t$What treatment is most requested in Deira?$t$, $t$Foot massage, relaxation massage and hot oil massage are the three most booked here, in that order.$t$, 4),
+  ($t$deira$t$, $t$Is check-in different in Deira's older buildings?$t$, $t$Most use a caretaker rather than a formal lobby desk — our therapists are familiar with that setup across the neighbourhood.$t$, 5),
+
+  ($t$satwa$t$, $t$Is Satwa's low-rise layout easier for arrival than a tower building?$t$, $t$Generally yes — direct street access and straightforward parking usually make setup here quicker than in a high-rise lobby.$t$, 1),
+  ($t$satwa$t$, $t$How central is Satwa compared to Downtown or the Marina?$t$, $t$Very — it sits roughly between Jumeirah and Sheikh Zayed Road, which keeps the arrival window competitive with our more central areas.$t$, 2),
+  ($t$satwa$t$, $t$Do you cover converted multi-unit houses, not just standalone villas?$t$, $t$Yes, that's a common building type in Satwa and we cover it the same as any other residential address.$t$, 3),
+  ($t$satwa$t$, $t$What's most booked in Satwa?$t$, $t$Relaxation and full body massage lead, followed by foot massage.$t$, 4),
+  ($t$satwa$t$, $t$Is parking usually available for the therapist?$t$, $t$Yes, Satwa's wider residential streets generally make parking easier than in denser areas.$t$, 5),
+
+  ($t$damac-hills-2$t$, $t$Why is Damac Hills 2's arrival window the longest on your site?$t$, $t$It's genuinely the furthest community we cover from our central dispatch points, so 30–35 minutes is an honest estimate rather than one we'd miss.$t$, 1),
+  ($t$damac-hills-2$t$, $t$How does gate access work?$t$, $t$The community's single gated entrance logs every visitor. We send your villa number and therapist's name ahead through our concierge process so the gate can clear them without a call to you.$t$, 2),
+  ($t$damac-hills-2$t$, $t$Can both parents book a session at the same time?$t$, $t$Yes — this is the single most common Damac Hills 2 booking, with two therapists arriving together for simultaneous sessions.$t$, 3),
+  ($t$damac-hills-2$t$, $t$Should I book in advance rather than same-day?$t$, $t$We'd recommend at least a few hours' notice given the distance, though same-day is still possible if your schedule allows.$t$, 4),
+  ($t$damac-hills-2$t$, $t$Is this area still called Akoya Oxygen?$t$, $t$Many residents still use the original name, Akoya Oxygen — we recognise both names and cover the community either way.$t$, 5)
+) AS v(slug, question, answer, sort_order)
+JOIN loc ON loc.slug = v.slug
+WHERE NOT EXISTS (
+  SELECT 1 FROM location_faqs lf WHERE lf.location_id = loc.id AND lf.question = v.question
+);
+
+-- -------------------------------------------------------------------------
+-- CASE STUDIES — illustrative, anonymized client-journey pages
+-- -------------------------------------------------------------------------
+INSERT INTO case_studies
+  (slug, title, persona, area_name, service_name, summary, challenge, approach, outcome, cover_image_url, sort_order) VALUES
+
+($t$jet-lag-recovery-after-long-haul-flight$t$,
+ $t$Jet Lag Recovery After a Long-Haul Flight$t$,
+ $t$A Dubai Marina resident returning from a 14-hour flight$t$, $t$Dubai Marina$t$, $t$Deep Tissue Massage$t$,
+ $t$A frequent long-haul traveller booked a late-night deep tissue session straight off a flight landing after midnight, rather than waiting until morning.$t$,
+ $t$After back-to-back long-haul flights, this client regularly landed at DXB after midnight with a stiff lower back, swollen ankles, and a day or more of disrupted sleep ahead. Booking a same-day spa appointment was never realistic given the hours spas keep, and waiting until the next afternoon meant losing a full day to recovery before even starting work again.$t$,
+ $t$A deep tissue session was booked for roughly an hour after landing, timed around the drive home from the airport. The therapist focused on the lower back, hips, and calves — the areas most affected by hours of restricted movement and cabin pressure — rather than a generic full-body routine.$t$,
+ $t$The client reported falling asleep faster than after previous flights and waking with noticeably less lower-back stiffness the next morning. This has since become a standing arrangement booked in advance of every long-haul return, rather than an occasional treat.$t$,
+ $t$/images/services/deep-tissue-massage.jpg$t$, 1),
+
+($t$first-couples-massage-downtown-anniversary$t$,
+ $t$A Couple's First Home Massage, Downtown$t$,
+ $t$A couple in a Downtown Dubai apartment, booking for their anniversary$t$, $t$Downtown Dubai$t$, $t$Couple Massage$t$,
+ $t$Neither partner had booked a massage at home before, and both were unsure how a two-therapist session would actually work in a one-bedroom apartment.$t$,
+ $t$The couple wanted to mark their anniversary with something more personal than a restaurant booking, but had never tried an at-home couple's massage and weren't sure whether their apartment had enough space for two therapists and two tables at once.$t$,
+ $t$Our concierge confirmed the apartment's layout over WhatsApp beforehand and suggested rearranging the living room rather than the bedroom to fit both tables comfortably. Two therapists arrived together at the confirmed time, set up in under fifteen minutes, and ran a synchronized session rather than two separate ones.$t$,
+ $t$Both partners described the fifteen-minute setup as far less disruptive than expected, and the synchronized pacing as the part that made it feel like a shared occasion rather than two unrelated treatments happening to run at the same time. They've since rebooked for a second anniversary.$t$,
+ $t$/images/services/couple-massage.webp$t$, 2),
+
+($t$desk-bound-professional-business-bay-weekly-recovery$t$,
+ $t$Weekly Recovery for a Desk-Bound Professional in Business Bay$t$,
+ $t$A Business Bay office worker with chronic neck and shoulder tension$t$, $t$Business Bay$t$, $t$Deep Tissue Massage$t$,
+ $t$Years of long hours at a desk had left this client with persistent neck and shoulder tightness that occasional massages weren't resolving.$t$,
+ $t$Sporadic, one-off massage bookings every few months weren't making a lasting difference to tension that had built up gradually over years of desk work — the relief after each session faded within days, and symptoms were starting to affect concentration at work.$t$,
+ $t$Rather than another one-off booking, the client set up a standing weekly Tuesday evening deep tissue session at home, giving the same therapist continuity to track which specific areas needed the most attention week to week.$t$,
+ $t$After roughly six consistent weeks, the client reported that tension no longer built back up to its previous baseline between sessions — a cumulative improvement that irregular bookings hadn't produced. The weekly slot remains a fixed part of their schedule.$t$,
+ $t$/images/services/deep-tissue-massage.jpg$t$, 3),
+
+($t$new-parents-jvc-relaxation-around-nap-schedule$t$,
+ $t$Relaxation Sessions Around a Newborn's Nap Schedule in JVC$t$,
+ $t$New parents in a JVC apartment adjusting to life with a newborn$t$, $t$JVC$t$, $t$Relaxation Massage$t$,
+ $t$Sleep-deprived new parents needed a way to book relaxation sessions without the unpredictability of a baby's schedule making a fixed appointment time unworkable.$t$,
+ $t$With an infant's nap and feeding schedule shifting from week to week, committing to a massage booked days in advance felt risky — a cancelled or disrupted session over a fixed appointment time wasn't going to work for a frequently exhausted household.$t$,
+ $t$Our concierge worked with the parents on a same-day booking pattern instead of advance scheduling — a WhatsApp message on the morning of a good nap day, confirmed within minutes, with sessions kept to relaxation massage rather than anything requiring the client to stay fully alert afterward.$t$,
+ $t$Over several months, the family used this same-day approach roughly twice a month, fitting sessions around whichever days actually worked rather than forcing a schedule onto an unpredictable newborn routine. Both parents have since alternated who books the session each time.$t$,
+ $t$/images/services/relaxation-massage.webp$t$, 4),
+
+($t$in-room-massage-for-resort-guests-palm-jumeirah$t$,
+ $t$In-Room Massage for Resort Guests on Palm Jumeirah$t$,
+ $t$A couple staying at a Palm Jumeirah resort for a short break$t$, $t$Palm Jumeirah$t$, $t$Four Hands Massage$t$,
+ $t$Visiting guests wanted a spa-level treatment without losing half a day of their short stay to the resort's own spa booking and waiting-room process.$t$,
+ $t$With only three nights on the Palm, the couple didn't want to spend a morning of their trip waiting for a resort spa appointment slot, especially with a four-hands session for two requiring more scheduling coordination than a single treatment.$t$,
+ $t$The booking was arranged directly through our concierge for a specific evening window, with two therapists arriving at the room at the confirmed time rather than the couple needing to be present at a spa reception beforehand. Setup inside the resort suite took under fifteen minutes.$t$,
+ $t$The couple completed their treatment without leaving the room or losing any time to a separate spa visit, and said the coordinated four-hands format felt like a genuinely different experience from booking two individual massages back-to-back.$t$,
+ $t$/images/services/four-hands-massage.webp$t$, 5),
+
+($t$weekend-reset-for-a-villa-family-damac-hills-2$t$,
+ $t$A Weekend Reset for a Villa Family in Damac Hills 2$t$,
+ $t$A family of four in a Damac Hills 2 villa, booking a weekend session for both parents$t$, $t$Damac Hills 2$t$, $t$Full Body Massage$t$,
+ $t$Both parents wanted to use a Saturday for genuine rest without needing to arrange separate childcare or leave the house.$t$,
+ $t$Getting both parents out to a spa on the same day would have meant finding childcare for two young children, on top of the drive time to and from central Dubai from Damac Hills 2 — more coordination than a single relaxed Saturday was worth.$t$,
+ $t$Two therapists were booked for a simultaneous full body massage session at the villa on a Saturday afternoon, while the children played in the garden under the other parent's supervision until it was their turn.$t$,
+ $t$Both parents were treated without leaving the property or arranging outside childcare, and the family has since made a Saturday double-session a semi-regular booking roughly once a month.$t$,
+ $t$/images/services/full-body-massage.jpg$t$, 6)
+
+ON CONFLICT (slug) DO NOTHING;

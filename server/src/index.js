@@ -16,6 +16,8 @@ import contentRouter from './routes/content.js';
 import linksRouter from './routes/links.js';
 import imagesRouter from './routes/images.js';
 import blogRouter from './routes/blog.js';
+import locationsRouter from './routes/locations.js';
+import caseStudiesRouter from './routes/caseStudies.js';
 import authRouter from './routes/auth.js';
 import adminRouter from './routes/admin.js';
 import sitemapRouter from './routes/sitemap.js';
@@ -45,6 +47,8 @@ app.use('/api/content', contentRouter);
 app.use('/api/links', linksRouter);
 app.use('/api/images', imagesRouter);
 app.use('/api/blog', blogRouter);
+app.use('/api/locations', locationsRouter);
+app.use('/api/case-studies', caseStudiesRouter);
 app.use('/api/admin', authRouter);
 app.use('/api/admin', adminRouter);
 

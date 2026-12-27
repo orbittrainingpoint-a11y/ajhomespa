@@ -130,3 +130,43 @@ export function faqSchema(faqs) {
     })),
   };
 }
+
+export function locationSchema(location) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${SITE_URL}/areas/${location.slug}#service`,
+    name: `Home Massage in ${location.areaName}`,
+    serviceType: 'Massage',
+    areaServed: { '@type': 'Place', name: location.areaName },
+    provider: { '@id': `${SITE_URL}/#business` },
+    url: `${SITE_URL}/areas/${location.slug}`,
+  };
+}
+
+export function locationListSchema(locations) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: locations.map((l, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${SITE_URL}/areas/${l.slug}`,
+      name: `Home Massage in ${l.areaName}`,
+    })),
+  };
+}
+
+export function caseStudySchema(study) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${SITE_URL}/case-studies/${study.slug}#article`,
+    headline: study.title,
+    description: study.summary,
+    image: study.coverImageUrl?.startsWith('http') ? study.coverImageUrl : `${SITE_URL}${study.coverImageUrl}`,
+    author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    publisher: { '@id': `${SITE_URL}/#business` },
+    url: `${SITE_URL}/case-studies/${study.slug}`,
+  };
+}
