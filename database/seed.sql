@@ -256,6 +256,25 @@ INSERT INTO faqs (question, answer, sort_order) VALUES
 ON CONFLICT (question) DO NOTHING;
 
 -- -------------------------------------------------------------------------
+-- FAQS — gender-preference, hotel/tourist, and 24/7 instant-booking batch
+-- (same additive, re-run-safe pattern as above)
+-- -------------------------------------------------------------------------
+INSERT INTO faqs (question, answer, sort_order) VALUES
+('Can I request a female therapist for a male client, or a male therapist for a female client?',
+ 'Yes, and it''s actually the single most common request we receive. Many clients across Dubai prefer a therapist of the opposite gender for comfort, modesty, or simply variety, and we treat this as a standard option on every one of our 12 treatments, not a special request. Tell our WhatsApp concierge your exact preference — female therapist for a male client, or male therapist for a female client — when you book, and we confirm a matching, DHA-trained specialist before your appointment is locked in, at no extra charge.', 24),
+('Do you also offer a female therapist for a female client, or a male therapist for a male client?',
+ 'Yes. Alongside opposite-gender pairings, we equally support same-gender bookings — a female therapist for a female client or a male therapist for a male client — for clients who simply prefer that arrangement. Every therapist on our roster, regardless of which pairing you choose, holds the same DHA and MOHAP training, background verification, and insurance coverage, so the quality of the treatment itself never changes based on which gender combination you select.', 25),
+('Do you provide in-room massage for tourists and hotel guests staying in Dubai?',
+ 'Yes, in-room hotel massage is one of our most popular services among tourists and business travelers. Our therapists coordinate discreetly with hotel reception or your room directly at properties across Downtown Dubai, Dubai Marina, JBR, Business Bay, Palm Jumeirah, and Deira, bringing a full portable setup in a single discreet bag, so there''s no disruption to your stay. Relaxation, Swedish, and aromatherapy massages are the most requested treatments among hotel guests looking to unwind after a flight or a day of sightseeing.', 26),
+('Can I book a massage after midnight or very early in the morning without advance notice?',
+ 'Yes. AJ Home Spa Services runs a genuine 24-hour, 7-day dispatch across Dubai, including weekends and public holidays, so a 2am arrival after a long-haul flight is just as normal for us as a mid-afternoon booking. There''s no cut-off time and no requirement to book a day in advance — message our WhatsApp concierge with your area, preferred treatment, and the time you''d like your therapist to arrive, and we''ll confirm availability immediately, usually within a few minutes, even in the middle of the night.', 27),
+('Is a female-only massage service available for solo women travelers or residents in Dubai?',
+ 'Yes. Solo female clients across Dubai — residents and travelers alike — regularly book with us specifically because they can request a female therapist for complete comfort and privacy, with no extra charge and no limit on which treatment they choose. Every therapist, male or female, passes the same identity verification and background check before joining our roster, and our WhatsApp concierge sends you your assigned therapist''s name and photo ahead of arrival.', 28),
+('How quickly can you confirm a booking if I need a massage right now, with no advance notice?',
+ 'Most instant, same-day requests are confirmed within a few minutes of messaging our WhatsApp concierge, and your therapist typically arrives within 20 to 35 minutes across central Dubai areas such as Downtown, Marina, JBR, and Business Bay — slightly longer for outer districts like Damac Hills 2 or Silicon Oasis. There''s no booking form to complete days ahead and no fixed appointment calendar to work around; simply tell us your location, treatment, and preferred therapist gender, and we dispatch the next available specialist to you.', 29)
+ON CONFLICT (question) DO NOTHING;
+
+-- -------------------------------------------------------------------------
 -- CMS — editable copy for Home / About / Contact
 -- -------------------------------------------------------------------------
 DO $seed$ BEGIN

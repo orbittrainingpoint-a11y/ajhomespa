@@ -48,6 +48,8 @@ const AUDIENCES = [
   { icon: 'bed', title: 'Hotel Guests & Tourists', text: 'In-room hotel massage anywhere in Dubai — we visit guests at every major hotel.' },
   { icon: 'heart', title: 'Couples', text: 'Share a synchronized couple or four hands massage for a date night or anniversary.' },
   { icon: 'shield', title: 'Offices & Teams', text: 'Corporate wellness and office massage days to help your team recharge together.' },
+  { icon: 'genderBoth', title: 'Any Gender Combination', text: 'Female-to-male, male-to-female, female-to-female, or male-to-male — free to request.' },
+  { icon: 'bolt', title: 'Late-Night & Jet-Lagged Travelers', text: '2am arrivals, red-eye landings, last-minute plans — we never close.' },
 ];
 
 const FEATURED_TILE_TITLES = ['Swedish Massage', 'Deep Tissue Massage', 'Four Hands Massage', 'Couple Massage', 'Thai Massage'];
@@ -486,6 +488,137 @@ export default function Home() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ================= GENDER PREFERENCE ================= */}
+      <section className="max-w-5xl mx-auto px-5 sm:px-8 py-20">
+        <div className="text-center mb-10">
+          <div className="ornament mb-4">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brassDark">Your Comfort First</span>
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl text-abyss">Choose Your Therapist: Any Gender Combination, Free of Charge</h2>
+        </div>
+        <div className="space-y-5 text-stone leading-relaxed text-[15px] sm:text-base mb-10">
+          <p>
+            Every booking with AJ Home Spa Services lets you choose exactly which therapist gender you're most
+            comfortable with, and this choice never costs extra or limits which of our 12 treatments you can book.
+            The most requested combination among our Dubai clients is a female therapist for a male client or a male
+            therapist for a female client — a preference many residents and visitors have for comfort, modesty, or
+            simply variety — and we match it as standard practice, not as a special request.
+          </p>
+          <p>
+            Prefer a female massage therapist for a female client, or a male massage therapist for a male client?
+            That is equally available on every visit, with the same certified, background-verified, DHA-trained
+            specialist standard across our entire roster. Simply tell our WhatsApp concierge your preferred match when
+            you message us — female to male, male to female, female to female, or male to male — and we confirm a
+            therapist who fits that exact preference before your appointment is locked in.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            { label: 'Female Therapist for Male Client', pref: 'Female Therapist (for a male client)' },
+            { label: 'Male Therapist for Female Client', pref: 'Male Therapist (for a female client)' },
+            { label: 'Female Therapist for Female Client', pref: 'Female Therapist (for a female client)' },
+            { label: 'Male Therapist for Male Client', pref: 'Male Therapist (for a male client)' },
+          ].map((opt) => (
+            <button
+              key={opt.label}
+              onClick={() => openBooking({ therapist: opt.pref })}
+              className="hairline rounded-2xl p-5 bg-white shadow-sm hover:border-brass transition text-center flex flex-col items-center"
+            >
+              <div className="w-11 h-11 rounded-full bg-sand flex items-center justify-center text-brassDark mb-3">
+                <Icon name="genderBoth" className="w-5 h-5" />
+              </div>
+              <p className="text-sm font-semibold text-ink leading-tight">{opt.label}</p>
+              <span className="text-xs text-brassDark mt-2">Book This Match →</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* ================= HOTEL & TOURIST ================= */}
+      <section className="bg-sand/40 py-20">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8">
+          <div className="text-center mb-10">
+            <div className="ornament mb-4">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brassDark">For Guests & Visitors</span>
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl text-abyss">In-Room Hotel Massage for Tourists & Guests Across Dubai</h2>
+          </div>
+          <div className="space-y-5 text-stone leading-relaxed text-[15px] sm:text-base">
+            <p>
+              If you're visiting Dubai for a holiday, a stopover, or a work trip, you don't need to leave your hotel
+              room to unwind — AJ Home Spa Services delivers full in-room hotel massage to guests at every major
+              hotel, resort, and serviced apartment across the city, from Downtown Dubai and Dubai Marina to JBR,
+              Business Bay, Palm Jumeirah, and Deira. Our therapists coordinate quietly with hotel reception, bring
+              the full portable setup in a single discreet bag, and are in and out of the lobby without disturbing
+              your stay.
+            </p>
+            <p>
+              Tourists book us most often for pure relaxation and satisfaction after a long-haul flight, a day of
+              sightseeing in Dubai's heat, or simply to make a short trip feel like a proper holiday — a relaxation
+              massage, Swedish massage, or aromatherapy massage at home are the three most requested by hotel guests.
+              Jet lag, swollen feet from a long flight, and sore legs after a desert safari or a day at the beach all
+              respond well to a warm-oil full body massage in the privacy of your own suite, with zero travel
+              required on your part.
+            </p>
+            <p>
+              We welcome both solo travelers and couples, respect every guest's therapist-gender preference, and can
+              confirm a same-day in-room appointment within minutes on WhatsApp — most tourists message us the same
+              afternoon they want to be treated, and we're able to accommodate that in the vast majority of cases
+              across Dubai's main hotel districts.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= 24/7 INSTANT BOOKING ================= */}
+      <section className="max-w-5xl mx-auto px-5 sm:px-8 py-20">
+        <div className="text-center mb-10">
+          <div className="ornament mb-4">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brassDark">No Advance Notice Needed</span>
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl text-abyss">Need a Massage Right Now? We're Available 24/7</h2>
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div className="space-y-5 text-stone leading-relaxed text-[15px] sm:text-base">
+            <p>
+              A huge share of our bookings come in with little or no advance notice — a 2am arrival after a
+              long-haul flight, a sudden backache at midnight, or simply someone deciding they want a massage right
+              now rather than tomorrow. AJ Home Spa Services operates a genuine 24-hour, 7-day-a-week dispatch across
+              Dubai, including public holidays, so "massage near me now" and "late night massage Dubai" are searches
+              we're built to answer, not just advertise.
+            </p>
+            <p>
+              Message our WhatsApp concierge any hour of the day or night with your area and preferred treatment, and
+              we typically confirm a therapist and an arrival window within a few minutes — most same-day and
+              last-minute requests across central Dubai are matched with a therapist arriving in 20 to 35 minutes.
+              There's no form to fill out days in advance and no fixed appointment slots to wait for; just an instant
+              WhatsApp message away from booking.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            {[
+              { icon: 'clock', title: '24/7, Every Day', text: 'Weekends, holidays, and every hour in between.' },
+              { icon: 'bolt', title: 'Instant Confirmation', text: 'Most WhatsApp requests confirmed within minutes.' },
+              { icon: 'check', title: 'No Advance Booking', text: 'Message us now — same-day is the norm, not the exception.' },
+              { icon: 'mapPin', title: '20–35 Min Arrival', text: 'Across every Dubai district we dispatch to.' },
+            ].map((b) => (
+              <div key={b.title} className="hairline rounded-2xl p-4 bg-white shadow-sm">
+                <div className="w-9 h-9 rounded-full bg-sand flex items-center justify-center text-brassDark mb-3">
+                  <Icon name={b.icon} className="w-4 h-4" />
+                </div>
+                <p className="text-sm font-semibold text-ink mb-1">{b.title}</p>
+                <p className="text-xs text-stone leading-relaxed">{b.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="text-center mt-10">
+          <button onClick={() => openBooking({})} className="brass-btn px-7 py-4 rounded-full font-semibold text-sm">
+            Book Instantly on WhatsApp
+          </button>
         </div>
       </section>
 

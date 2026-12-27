@@ -6,6 +6,7 @@ const SITE_URL = 'https://ajhomespa.ae';
 
 const STATIC_PAGES = [
   { loc: '/', priority: '1.0' },
+  { loc: '/book-home-massage-dubai', priority: '0.9' },
   { loc: '/services', priority: '0.9' },
   { loc: '/areas', priority: '0.9' },
   { loc: '/rate-list', priority: '0.8' },
